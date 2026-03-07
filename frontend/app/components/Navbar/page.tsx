@@ -1,0 +1,128 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Link from "next/link";
+import Image from "next/image";
+import styles from "./Navbar.module.css";
+
+const Navbar = () => {
+    const [isScrolled, setIsScrolled] = useState(false);
+    const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+    useEffect(() => {
+        const handleScroll = () => {
+            setIsScrolled(window.scrollY > 20);
+        };
+        window.addEventListener("scroll", handleScroll);
+        return () => window.removeEventListener("scroll", handleScroll);
+    }, []);
+
+    const toggleMobileMenu = () => {
+        setIsMobileMenuOpen(!isMobileMenuOpen);
+        if (!isMobileMenuOpen) {
+            document.body.style.overflow = "hidden";
+        } else {
+            document.body.style.overflow = "auto";
+        }
+    };
+
+    return (
+        <>
+            <nav className={`${styles.navbarContainer} ${isScrolled ? styles.scrolled : ""}`}>
+                <div className={styles.navbarInner}>
+                    {/* Logo Section */}
+                    <Link href="/" className={styles.logo}>
+                        <div className={styles.logoImage}>
+                            <Image
+                                src="/images/logo.png"
+                                alt="Fen Delala Logo"
+                                width={120}
+                                height={40}
+                                priority
+                                className={styles.mainLogo}
+                            />
+                        </div>
+                    </Link>
+
+                    {/* Desktop Navigation */}
+                    <div className={styles.navLinks}>
+                        <Link href="/study-abroad">Study Abroad</Link>
+                        <Link href="/work-abroad">Work Abroad</Link>
+                        <Link href="/companies">Verified Companies</Link>
+                        <Link href="/about">About Us</Link>
+                        <Link href="/contact" className={styles.contactLink}>Contact</Link>
+
+                        <Link href="/for-companies" className={styles.specialLink}>
+                            For Companies
+                        </Link>
+                    </div>
+
+                    {/* Auth Buttons */}
+                    <div className={styles.authButtons}>
+                        <Link href="/signin">
+                            <button className={styles.loginBtn}>Sign In</button>
+                        </Link>
+                        <Link href="/register">
+                            <button className={styles.signUpBtn}>Get Started</button>
+                        </Link>
+                    </div>
+
+                    {/* Mobile Menu Button */}
+                    <button className={styles.mobileMenuBtn} onClick={toggleMobileMenu}>
+                        <svg
+                            xmlns="http://www.w3.org/2000/svg"
+                            width="28"
+                            height="28"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            strokeWidth="2"
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                        >
+                            {isMobileMenuOpen ? (
+                                <>
+                                    <line x1="18" y1="6" x2="6" y2="18" />
+                                    <line x1="6" y1="6" x2="18" y2="18" />
+                                </>
+                            ) : (
+                                <>
+                                    <line x1="4" y1="12" x2="20" y2="12" />
+                                    <line x1="4" y1="6" x2="20" y2="6" />
+                                    <line x1="4" y1="18" x2="20" y2="18" />
+                                </>
+                            )}
+                        </svg>
+                    </button>
+                </div>
+            </nav>
+
+            {/* Mobile Sidebar */}
+            <div className={`${styles.mobileMenuOverlay} ${isMobileMenuOpen ? styles.active : ""}`} onClick={toggleMobileMenu}>
+                <div className={styles.mobileSidebar} onClick={(e) => e.stopPropagation()}>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
+                        <Image src="/images/logo.png" alt="Fen Delala" width={100} height={35} />
+                        <button onClick={toggleMobileMenu} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+                        </button>
+                    </div>
+
+                    <Link href="/study-abroad" className={styles.mobileLink} onClick={toggleMobileMenu}>Study Abroad</Link>
+                    <Link href="/work-abroad" className={styles.mobileLink} onClick={toggleMobileMenu}>Work Abroad</Link>
+                    <Link href="/companies" className={styles.mobileLink} onClick={toggleMobileMenu}>Verified Companies</Link>
+                    <Link href="/about" className={styles.mobileLink} onClick={toggleMobileMenu}>About Us</Link>
+                    <Link href="/contact" className={styles.mobileLink} onClick={toggleMobileMenu}>Contact</Link>
+                    <hr style={{ border: '0', height: '1px', background: '#f3f4f6', margin: '0.5rem 0' }} />
+                    <Link href="/for-companies" className={styles.mobileLink} style={{ color: '#0d9488' }} onClick={toggleMobileMenu}>For Companies</Link>
+
+                    <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
+                        <button className={styles.loginBtn} style={{ width: '100%' }}>Sign In</button>
+                        <button className={styles.signUpBtn} style={{ width: '100%' }}>Get Started</button>
+                    </div>
+                </div>
+            </div>
+        </>
+    );
+};
+
+export default Navbar;

@@ -1,0 +1,216 @@
+/* SignIn.module.css */
+/* Minimalist, high-end login theme based on the Fen Delala design system */
+
+.signInPage {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #f8fafc;
+    padding: 100px 2rem 4rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.signInCard {
+    width: 100%;
+    max-width: 900px;
+    background: white;
+    border-radius: 24px;
+    display: flex;
+    overflow: hidden;
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f1f5f9;
+}
+
+/* Informative Panel (left) */
+.infoPanel {
+    flex: 0.9;
+    background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%), url('/images/register_bg.png');
+    background-size: cover;
+    background-blend-mode: overlay;
+    padding: 3rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    color: white;
+}
+
+.infoPanel h2 {
+    font-size: 2.2rem;
+    font-weight: 900;
+    margin-bottom: 1rem;
+}
+
+.infoPanel p {
+    color: rgba(255, 255, 255, 0.8);
+    line-height: 1.6;
+}
+
+/* Login Form (right) */
+.formPanel {
+    flex: 1.1;
+    padding: 3.5rem 4rem;
+}
+
+.formHeader h1 {
+    font-size: 1.8rem;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 0.5rem;
+}
+
+.formHeader p {
+    color: #64748b;
+    margin-bottom: 2.5rem;
+}
+
+.inputGroup {
+    margin-bottom: 1.5rem;
+}
+
+.inputGroup label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: #475569;
+    margin-bottom: 0.5rem;
+}
+
+.inputGroup input {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border-radius: 12px;
+    border: 1.5px solid #e2e8f0;
+    font-size: 1rem;
+    transition: all 0.2s ease;
+}
+
+.inputGroup input:focus {
+    outline: none;
+    border-color: #0d9488;
+    box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.05);
+}
+
+/* User Features: Remember & Forgot */
+.optionsRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+    font-size: 0.9rem;
+}
+
+.rememberMe {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: #64748b;
+    cursor: pointer;
+}
+
+.rememberMe input {
+    accent-color: #0d9488;
+    width: 16px;
+    height: 16px;
+}
+
+.forgotPass {
+    color: #0d9488;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+.loginSubmit {
+    width: 100%;
+    padding: 1rem;
+    background: #0d9488;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1rem;
+    cursor: pointer;
+    box-shadow: 0 10px 20px rgba(13, 148, 136, 0.15);
+    transition: all 0.2s ease;
+}
+
+.loginSubmit:hover {
+    transform: translateY(-2px);
+    background: #0f766e;
+    box-shadow: 0 15px 25px rgba(13, 148, 136, 0.2);
+}
+
+.socialAuth {
+    margin-top: 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.socialBtn {
+    background: white;
+    border: 1.5px solid #e2e8f0;
+    padding: 0.75rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #475569;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.divider {
+    text-align: center;
+    position: relative;
+    margin: 2rem 0;
+}
+
+.divider::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0;
+    width: 100%;
+    height: 1px;
+    background: #f1f5f9;
+}
+
+.divider span {
+    position: relative;
+    background: white;
+    padding: 0 1rem;
+    color: #94a3b8;
+    font-size: 0.8rem;
+    font-weight: 600;
+}
+
+@media (max-width: 900px) {
+    .signInCard {
+        flex-direction: column;
+        max-width: 500px;
+    }
+
+    .infoPanel {
+        padding: 2.5rem;
+        text-align: center;
+    }
+
+    .formPanel {
+        padding: 2.5rem;
+    }
+}
+
+@media (max-width: 500px) {
+    .signInPage {
+        padding: 100px 1rem 4rem;
+    }
+
+    .socialAuth {
+        grid-template-columns: 1fr;
+    }
+}
