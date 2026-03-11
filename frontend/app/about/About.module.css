@@ -1,0 +1,253 @@
+/* About.module.css */
+.aboutPage {
+    background: #ffffff;
+    padding-top: 80px;
+}
+
+/* 1. Hero / Introduction */
+.aboutHero {
+    position: relative;
+    padding: 8rem 2rem;
+    background: #f8fafc;
+    text-align: center;
+    overflow: hidden;
+}
+
+.heroContent {
+    max-width: 900px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 10;
+}
+
+.heroContent h1 {
+    font-size: 4rem;
+    font-weight: 950;
+    color: #0f172a;
+    line-height: 1.1;
+    margin-bottom: 2rem;
+    letter-spacing: -0.04em;
+}
+
+.heroContent p {
+    font-size: 1.4rem;
+    color: #64748b;
+    line-height: 1.6;
+    max-width: 700px;
+    margin: 0 auto;
+}
+
+.heroContent .highlight {
+    color: #0d9488;
+}
+
+/* 2. Mission Section */
+.missionGrid {
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 8rem 2rem;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+}
+
+.missionImage {
+    position: relative;
+    height: 500px;
+    border-radius: 40px;
+    overflow: hidden;
+    box-shadow: 0 40px 100px rgba(0, 0, 0, 0.1);
+}
+
+.missionContent h2 {
+    font-size: 3rem;
+    font-weight: 900;
+    margin-bottom: 2rem;
+    color: #0f172a;
+}
+
+.missionContent p {
+    font-size: 1.15rem;
+    line-height: 1.8;
+    color: #475569;
+    margin-bottom: 2rem;
+}
+
+/* 3. Values Stats */
+.valuesWrapper {
+    background: #0f172a;
+    padding: 8rem 2rem;
+    color: white;
+}
+
+.valuesHeader {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 5rem;
+}
+
+.valuesHeader h2 {
+    font-size: 3rem;
+    font-weight: 900;
+}
+
+.valuesGrid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 3rem;
+}
+
+.valueCard {
+    text-align: center;
+    padding: 3rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+    transition: transform 0.3s ease;
+}
+
+.valueCard:hover {
+    transform: translateY(-10px);
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.valueIcon {
+    width: 60px;
+    height: 60px;
+    background: #0d9488;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+}
+
+.valueCard h4 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+}
+
+.valueCard p {
+    color: #94a3b8;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* 4. Team Section */
+.teamSection {
+    padding: 8rem 2rem;
+    background: #ffffff;
+}
+
+.teamHeader {
+    text-align: center;
+    margin-bottom: 6rem;
+}
+
+.teamHeader h2 {
+    font-size: 3rem;
+    font-weight: 900;
+    color: #0f172a;
+}
+
+.teamGrid {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 4rem;
+}
+
+.teamCard {
+    text-align: center;
+}
+
+.teamImage {
+    width: 250px;
+    height: 250px;
+    margin: 0 auto 2rem;
+    border-radius: 50%;
+    overflow: hidden;
+    position: relative;
+    border: 8px solid #f8fafc;
+}
+
+.teamCard h4 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #0f172a;
+}
+
+.teamCard span {
+    color: #0d9488;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    font-size: 0.85rem;
+}
+
+/* 5. Final CTA */
+.ctaWrapper {
+    padding: 8rem 2rem;
+    text-align: center;
+    background: #f0fdfa;
+}
+
+.ctaInner {
+    max-width: 800px;
+    margin: 0 auto;
+}
+
+.ctaInner h2 {
+    font-size: 3.5rem;
+    font-weight: 950;
+    color: #0f172a;
+    margin-bottom: 2rem;
+}
+
+.joinBtn {
+    background: #0d9488;
+    color: white;
+    padding: 1.2rem 3rem;
+    border-radius: 12px;
+    font-weight: 800;
+    font-size: 1.15rem;
+    text-decoration: none;
+    display: inline-block;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .missionGrid {
+        grid-template-columns: 1fr;
+        padding: 4rem 2rem;
+    }
+
+    .valuesGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .teamGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 640px) {
+    .heroContent h1 {
+        font-size: 2.8rem;
+    }
+
+    .valuesGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .teamGrid {
+        grid-template-columns: 1fr;
+    }
+}

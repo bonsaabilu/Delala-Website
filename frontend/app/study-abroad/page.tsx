@@ -1,6 +1,4 @@
 import StudyPromotionPage from "../components/Study/page";
-import Navbar from "../components/Navbar/page";
-import Footer from "../components/Footer/page";
 
 export const metadata = {
     title: "Study Abroad Consultancy - GlobalGate Fen Delala",
@@ -8,11 +6,5 @@ export const metadata = {
 };
 
 export default function StudyPage() {
-    return (
-        <>
-            <Navbar />
-            <StudyPromotionPage />
-            <Footer />
-        </>
-    );
+    return <StudyPromotionPage />;
 }

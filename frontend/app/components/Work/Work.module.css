@@ -1,0 +1,466 @@
+/* Work.module.css */
+.workPage {
+    background: #ffffff;
+    padding-top: 80px;
+    overflow-x: hidden;
+}
+
+/* 1. Promotion Hero Section */
+.heroWrapper {
+    position: relative;
+    height: 600px;
+    display: flex;
+    align-items: center;
+    color: white;
+    padding: 0 4rem;
+}
+
+.heroBg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+}
+
+.heroBg::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(8, 51, 68, 0.95) 0%, rgba(8, 51, 68, 0.5) 100%);
+}
+
+.heroContent {
+    position: relative;
+    z-index: 10;
+    max-width: 800px;
+}
+
+.verifiedBadge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(14, 165, 233, 0.2);
+    border: 1px solid rgba(14, 165, 233, 0.5);
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    color: #bae6fd;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-bottom: 2rem;
+    backdrop-filter: blur(10px);
+}
+
+.heroContent h1 {
+    font-size: 3.5rem;
+    font-weight: 950;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+    letter-spacing: -0.04em;
+}
+
+.heroContent p {
+    font-size: 1.2rem;
+    color: rgba(255, 255, 255, 0.82);
+    line-height: 1.6;
+    margin-bottom: 2.5rem;
+}
+
+.ctaBox {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.primaryBtn {
+    background: #0ea5e9;
+    color: white;
+    padding: 1.1rem 2.5rem;
+    border-radius: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 20px rgba(14, 165, 233, 0.3);
+}
+
+.secondaryBtn {
+    background: rgba(255, 255, 255, 0.1);
+    color: white;
+    padding: 1.1rem 2.5rem;
+    border-radius: 12px;
+    font-weight: 800;
+    text-decoration: none;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+}
+
+/* 2. Success Stats */
+.statsContainer {
+    max-width: 1400px;
+    margin: -60px auto 4rem;
+    position: relative;
+    z-index: 20;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    padding: 0 2rem;
+}
+
+.statCard {
+    background: white;
+    padding: 2.5rem;
+    border-radius: 20px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f1f5f9;
+    text-align: center;
+}
+
+.statCard h3 {
+    font-size: 2.5rem;
+    font-weight: 900;
+    color: #0ea5e9;
+    margin-bottom: 0.5rem;
+}
+
+.statCard p {
+    color: #64748b;
+    font-weight: 700;
+    font-size: 0.9rem;
+}
+
+/* 3. Verified Consultants Section */
+.sectionWrapper {
+    padding: 6rem 2rem;
+}
+
+.sectionHeader {
+    text-align: center;
+    max-width: 700px;
+    margin: 0 auto 5rem;
+}
+
+.sectionHeader h2 {
+    font-size: 2.5rem;
+    font-weight: 950;
+    color: #0f172a;
+    margin-bottom: 1rem;
+}
+
+.sectionHeader p {
+    color: #64748b;
+    font-size: 1.15rem;
+}
+
+.consultantGrid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2.5rem;
+}
+
+.consultantCard {
+    background: white;
+    border: 1px solid #f1f5f9;
+    border-radius: 24px;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    position: relative;
+}
+
+.consultantCard:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 40px 80px rgba(0, 0, 0, 0.1);
+    border-color: #e0f2fe;
+}
+
+.imageWrapper {
+    height: 280px;
+    position: relative;
+}
+
+.verifiedTrophy {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: #0ea5e9;
+    color: white;
+    padding: 0.4rem 0.8rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    z-index: 5;
+    box-shadow: 0 4px 12px rgba(14, 165, 233, 0.4);
+}
+
+.consultantInfo {
+    padding: 2rem;
+}
+
+.consultantInfo h4 {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+}
+
+.specialty {
+    color: #0ea5e9;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: block;
+}
+
+.consultantInfo p {
+    color: #64748b;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+    font-size: 0.95rem;
+}
+
+.trustBadges {
+    display: flex;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #f1f5f9;
+}
+
+.badge {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: #475569;
+}
+
+.badge svg {
+    color: #10b981;
+}
+
+.viewProfileBtn {
+    width: 100%;
+    background: #f0f9ff;
+    color: #0369a1;
+    border: none;
+    padding: 1rem;
+    border-radius: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.viewProfileBtn:hover {
+    background: #0ea5e9;
+    color: white;
+}
+
+/* 4. Why Verified Section */
+.whySection {
+    background: #f8fafc;
+    padding: 8rem 2rem;
+}
+
+.whyGrid {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 4rem;
+    align-items: center;
+}
+
+.featureList {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.featureItem {
+    display: flex;
+    gap: 1.5rem;
+}
+
+.featherIcon {
+    width: 50px;
+    height: 50px;
+    background: #e0f2fe;
+    color: #0ea5e9;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.featureItem h5 {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+}
+
+.featureItem p {
+    color: #64748b;
+    line-height: 1.6;
+}
+
+/* 5. Booking Form Section */
+.bookingContainer {
+    max-width: 1200px;
+    margin: 0 auto;
+    background: #0f172a;
+    border-radius: 40px;
+    padding: 5rem;
+    display: flex;
+    gap: 4rem;
+    box-shadow: 0 40px 100px rgba(15, 23, 42, 0.2);
+}
+
+.bookingInfo {
+    flex: 1;
+    color: white;
+}
+
+.bookingInfo h2 {
+    font-size: 3rem;
+    font-weight: 950;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+}
+
+.bookingInfo p {
+    font-size: 1.1rem;
+    color: #94a3b8;
+    line-height: 1.7;
+}
+
+.formWrapper {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 3rem;
+    border-radius: 30px;
+    backdrop-filter: blur(10px);
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+}
+
+.inputField {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.inputField label {
+    font-weight: 700;
+    font-size: 0.85rem;
+    color: #cbd5e1;
+}
+
+.inputField input,
+.inputField select,
+.inputField textarea {
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(255, 255, 255, 0.05);
+    color: white;
+    font-size: 1rem;
+}
+
+.inputField input:focus {
+    outline: none;
+    border-color: #0ea5e9;
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.fullSpan {
+    grid-column: span 2;
+}
+
+.submitBtn {
+    grid-column: span 2;
+    background: #0ea5e9;
+    color: white;
+    padding: 1.25rem;
+    border-radius: 12px;
+    border: none;
+    font-weight: 800;
+    font-size: 1.1rem;
+    cursor: pointer;
+    margin-top: 1rem;
+    transition: all 0.3s ease;
+}
+
+.submitBtn:hover {
+    transform: scale(1.02);
+    box-shadow: 0 10px 25px rgba(14, 165, 233, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+    .consultantGrid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .whyGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .bookingContainer {
+        flex-direction: column;
+        padding: 3rem 2rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .heroWrapper {
+        padding: 0 2rem;
+        height: auto;
+        padding-top: 4rem;
+        padding-bottom: 6rem;
+    }
+
+    .heroContent h1 {
+        font-size: 2.5rem;
+    }
+
+    .statsContainer {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .consultantGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .ctaBox {
+        flex-direction: column;
+    }
+
+    .formGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .fullSpan {
+        grid-column: span 1;
+    }
+
+    .submitBtn {
+        grid-column: span 1;
+    }
+}

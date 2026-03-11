@@ -3,11 +3,13 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import Image from "next/image";
+import { usePathname } from "next/navigation";
 import styles from "./Navbar.module.css";
 
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const pathname = usePathname();
 
     useEffect(() => {
         const handleScroll = () => {
@@ -46,14 +48,29 @@ const Navbar = () => {
 
                     {/* Desktop Navigation */}
                     <div className={styles.navLinks}>
-                        <Link href="/study-abroad">Study Abroad</Link>
-                        <Link href="/work-abroad">Work Abroad</Link>
-                        <Link href="/companies">Verified Companies</Link>
-                        <Link href="/about">About Us</Link>
-                        <Link href="/contact" className={styles.contactLink}>Contact</Link>
-
-                        <Link href="/for-companies" className={styles.specialLink}>
-                            For Companies
+                        <Link
+                            href="/"
+                            className={pathname === "/" ? styles.active : ""}
+                        >
+                            Home
+                        </Link>
+                        <Link
+                            href="/study-abroad"
+                            className={pathname === "/study-abroad" ? styles.active : ""}
+                        >
+                            Study Abroad
+                        </Link>
+                        <Link
+                            href="/work-abroad"
+                            className={pathname === "/work-abroad" ? styles.active : ""}
+                        >
+                            Work Abroad
+                        </Link>
+                        <Link
+                            href="/about"
+                            className={pathname === "/about" ? styles.active : ""}
+                        >
+                            About Us
                         </Link>
                     </div>
 
@@ -107,13 +124,34 @@ const Navbar = () => {
                         </button>
                     </div>
 
-                    <Link href="/study-abroad" className={styles.mobileLink} onClick={toggleMobileMenu}>Study Abroad</Link>
-                    <Link href="/work-abroad" className={styles.mobileLink} onClick={toggleMobileMenu}>Work Abroad</Link>
-                    <Link href="/companies" className={styles.mobileLink} onClick={toggleMobileMenu}>Verified Companies</Link>
-                    <Link href="/about" className={styles.mobileLink} onClick={toggleMobileMenu}>About Us</Link>
-                    <Link href="/contact" className={styles.mobileLink} onClick={toggleMobileMenu}>Contact</Link>
-                    <hr style={{ border: '0', height: '1px', background: '#f3f4f6', margin: '0.5rem 0' }} />
-                    <Link href="/for-companies" className={styles.mobileLink} style={{ color: '#0d9488' }} onClick={toggleMobileMenu}>For Companies</Link>
+                    <Link
+                        href="/"
+                        className={`${styles.mobileLink} ${pathname === "/" ? styles.active : ""}`}
+                        onClick={toggleMobileMenu}
+                    >
+                        Home
+                    </Link>
+                    <Link
+                        href="/study-abroad"
+                        className={`${styles.mobileLink} ${pathname === "/study-abroad" ? styles.active : ""}`}
+                        onClick={toggleMobileMenu}
+                    >
+                        Study Abroad
+                    </Link>
+                    <Link
+                        href="/work-abroad"
+                        className={`${styles.mobileLink} ${pathname === "/work-abroad" ? styles.active : ""}`}
+                        onClick={toggleMobileMenu}
+                    >
+                        Work Abroad
+                    </Link>
+                    <Link
+                        href="/about"
+                        className={`${styles.mobileLink} ${pathname === "/about" ? styles.active : ""}`}
+                        onClick={toggleMobileMenu}
+                    >
+                        About Us
+                    </Link>
 
                     <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
                         <button className={styles.loginBtn} style={{ width: '100%' }}>Sign In</button>
