@@ -12,27 +12,60 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.AdminService = void 0;
 const common_1 = require("@nestjs/common");
 const prisma_service_1 = require("../prisma/prisma.service");
+const mailer_1 = require("@nestjs-modules/mailer");
 let AdminService = class AdminService {
     prisma;
-    constructor(prisma) {
+    mailerService;
+    constructor(prisma, mailerService) {
         this.prisma = prisma;
+        this.mailerService = mailerService;
     }
     async approveCompany(companyId) {
-        return this.prisma.company.update({
+        const updated = await this.prisma.company.update({
             where: { id: companyId },
             data: { status: 'APPROVED' },
         });
+        try {
+            await this.mailerService.sendMail({
+                to: updated.email,
+                subject: 'Fenet Delala - Registration Approved!',
+                text: `Hello ${updated.companyName},\n\nYour registration with Fenet Delala has been APPROVED!\nYou can now log in to your dashboard to post opportunities and create promotions.\n\nBest,\nAdmin Team`,
+            });
+            console.log('Approval email sent to', updated.email);
+        }
+        catch (e) {
+            console.error('Failed to send approval email:', e);
+        }
+        return updated;
     }
     async rejectCompany(companyId) {
-        return this.prisma.company.update({
+        const updated = await this.prisma.company.update({
             where: { id: companyId },
             data: { status: 'REJECTED' },
+        });
+        try {
+            await this.mailerService.sendMail({
+                to: updated.email,
+                subject: 'Fenet Delala - Registration Rejected',
+                text: `Hello ${updated.companyName},\n\nUnfortunately, your registration with Fenet Delala has been REJECTED. Please contact support if you believe this is a mistake or need more clarification.\n\nBest,\nAdmin Team`,
+            });
+            console.log('Rejection email sent to', updated.email);
+        }
+        catch (e) {
+            console.error('Failed to send rejection email:', e);
+        }
+        return updated;
+    }
+    async getPendingCompanies() {
+        return this.prisma.company.findMany({
+            where: { status: 'PENDING' },
         });
     }
 };
 exports.AdminService = AdminService;
 exports.AdminService = AdminService = __decorate([
     (0, common_1.Injectable)(),
-    __metadata("design:paramtypes", [prisma_service_1.PrismaService])
+    __metadata("design:paramtypes", [prisma_service_1.PrismaService,
+        mailer_1.MailerService])
 ], AdminService);
 //# sourceMappingURL=admin.service.js.map

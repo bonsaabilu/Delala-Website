@@ -32,20 +32,22 @@ let AuthController = class AuthController {
             throw new common_1.BadRequestException(error.message);
         }
     }
-    async registerCompany(createCompanyDto, file) {
+    async registerCompany(createCompanyDto, files) {
         try {
-            if (!file)
+            const licenseFile = files.licenseFile?.[0];
+            const registrationFile = files.registrationDocument?.[0];
+            if (!licenseFile)
                 throw new Error('License file is required');
-            return await this.authService.registerCompany(createCompanyDto, file);
+            return await this.authService.registerCompany(createCompanyDto, licenseFile, registrationFile);
         }
         catch (error) {
+            console.error("Registration Error:", error);
             throw new common_1.BadRequestException(error.message);
         }
     }
     async login(loginDto) {
         try {
-            const token = await this.authService.login(loginDto.email, loginDto.password);
-            return { access_token: token };
+            return await this.authService.login(loginDto.email, loginDto.password);
         }
         catch (error) {
             throw new common_1.BadRequestException(error.message);
@@ -62,9 +64,12 @@ __decorate([
 ], AuthController.prototype, "registerUser", null);
 __decorate([
     (0, common_1.Post)('register/company'),
-    (0, common_1.UseInterceptors)((0, platform_express_1.FileInterceptor)('licenseFile')),
+    (0, common_1.UseInterceptors)((0, platform_express_1.FileFieldsInterceptor)([
+        { name: 'licenseFile', maxCount: 1 },
+        { name: 'registrationDocument', maxCount: 1 }
+    ])),
     __param(0, (0, common_1.Body)()),
-    __param(1, (0, common_1.UploadedFile)()),
+    __param(1, (0, common_1.UploadedFiles)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [create_company_dto_1.CreateCompanyDto, Object]),
     __metadata("design:returntype", Promise)

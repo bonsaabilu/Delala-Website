@@ -1,5 +1,5 @@
-import { Controller, Post, Body, UseInterceptors, UploadedFile, BadRequestException } from '@nestjs/common';
-import { FileInterceptor } from '@nestjs/platform-express';
+import { Controller, Post, Body, UseInterceptors, UploadedFiles, BadRequestException } from '@nestjs/common';
+import { FileFieldsInterceptor } from '@nestjs/platform-express';
 import { AuthService } from './auth.service';
 import { CreateUserDto } from '../user/dto/create-user.dto';
 import { CreateCompanyDto } from '../companies/dto/create-company.dto';
@@ -13,21 +13,29 @@ export class AuthController {
   async registerUser(@Body() createUserDto: CreateUserDto) {
     try {
       return await this.authService.registerUser(createUserDto);
-    } catch (error) {
+    } catch (error: any) {
       throw new BadRequestException(error.message);
     }
   }
 
   @Post('register/company')
-  @UseInterceptors(FileInterceptor('licenseFile'))
+  @UseInterceptors(FileFieldsInterceptor([
+    { name: 'licenseFile', maxCount: 1 },
+    { name: 'registrationDocument', maxCount: 1 }
+  ]))
   async registerCompany(
     @Body() createCompanyDto: CreateCompanyDto,
-    @UploadedFile() file: any
+    @UploadedFiles() files: { licenseFile?: Express.Multer.File[], registrationDocument?: Express.Multer.File[] }
   ) {
     try {
-      if (!file) throw new Error('License file is required');
-      return await this.authService.registerCompany(createCompanyDto, file);
-    } catch (error) {
+      const licenseFile = files.licenseFile?.[0];
+      const registrationFile = files.registrationDocument?.[0];
+
+      if (!licenseFile) throw new Error('License file is required');
+
+      return await this.authService.registerCompany(createCompanyDto, licenseFile, registrationFile);
+    } catch (error: any) {
+      console.error("Registration Error:", error);
       throw new BadRequestException(error.message);
     }
   }
@@ -35,9 +43,8 @@ export class AuthController {
   @Post('login')
   async login(@Body() loginDto: LoginDto) {
     try {
-      const token = await this.authService.login(loginDto.email, loginDto.password);
-      return { access_token: token };
-    } catch (error) {
+      return await this.authService.login(loginDto.email, loginDto.password);
+    } catch (error: any) {
       throw new BadRequestException(error.message);
     }
   }

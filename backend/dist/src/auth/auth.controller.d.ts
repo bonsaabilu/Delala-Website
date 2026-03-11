@@ -6,10 +6,18 @@ export declare class AuthController {
     private readonly authService;
     constructor(authService: AuthService);
     registerUser(createUserDto: CreateUserDto): Promise<string>;
-    registerCompany(createCompanyDto: CreateCompanyDto, file: any): Promise<{
+    registerCompany(createCompanyDto: CreateCompanyDto, files: {
+        licenseFile?: Express.Multer.File[];
+        registrationDocument?: Express.Multer.File[];
+    }): Promise<{
         message: string;
     }>;
     login(loginDto: LoginDto): Promise<{
         access_token: string;
+        role: string;
+        user: {
+            email: any;
+            id: any;
+        };
     }>;
 }

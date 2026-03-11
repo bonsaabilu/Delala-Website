@@ -5,53 +5,53 @@ export declare class UserController {
     private readonly userService;
     constructor(userService: UserService);
     create(createUserDto: CreateUserDto): Promise<{
-        fullName: string;
-        email: string;
-        phone: string;
-        password: string;
-        hasPassport: boolean;
         id: string;
+        email: string;
+        password: string;
         role: string;
         createdAt: Date;
+        fullName: string;
+        phone: string;
+        hasPassport: boolean;
     }>;
     findAll(): Promise<{
-        fullName: string;
-        email: string;
-        phone: string;
-        password: string;
-        hasPassport: boolean;
         id: string;
+        email: string;
+        password: string;
         role: string;
         createdAt: Date;
+        fullName: string;
+        phone: string;
+        hasPassport: boolean;
     }[]>;
     findOne(id: string): Promise<{
-        fullName: string;
-        email: string;
-        phone: string;
-        password: string;
-        hasPassport: boolean;
         id: string;
+        email: string;
+        password: string;
         role: string;
         createdAt: Date;
+        fullName: string;
+        phone: string;
+        hasPassport: boolean;
     } | null>;
     update(id: string, updateUserDto: UpdateUserDto): Promise<{
-        fullName: string;
-        email: string;
-        phone: string;
-        password: string;
-        hasPassport: boolean;
         id: string;
+        email: string;
+        password: string;
         role: string;
         createdAt: Date;
+        fullName: string;
+        phone: string;
+        hasPassport: boolean;
     }>;
     remove(id: string): Promise<{
-        fullName: string;
-        email: string;
-        phone: string;
-        password: string;
-        hasPassport: boolean;
         id: string;
+        email: string;
+        password: string;
         role: string;
         createdAt: Date;
+        fullName: string;
+        phone: string;
+        hasPassport: boolean;
     }>;
 }

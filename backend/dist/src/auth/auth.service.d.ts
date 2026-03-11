@@ -5,11 +5,20 @@ import { CreateCompanyDto } from '../companies/dto/create-company.dto';
 export declare class AuthService {
     private prisma;
     private jwtService;
+    private supabase;
     constructor(prisma: PrismaService, jwtService: JwtService);
     registerUser(dto: CreateUserDto): Promise<string>;
-    registerCompany(dto: CreateCompanyDto, licenseFile: Express.Multer.File): Promise<{
+    private uploadToSupabase;
+    registerCompany(dto: CreateCompanyDto, licenseFile: Express.Multer.File, registrationFile?: Express.Multer.File): Promise<{
         message: string;
     }>;
-    login(email: string, password: string): Promise<string>;
+    login(email: string, password: string): Promise<{
+        access_token: string;
+        role: string;
+        user: {
+            email: any;
+            id: any;
+        };
+    }>;
     private generateJwt;
 }

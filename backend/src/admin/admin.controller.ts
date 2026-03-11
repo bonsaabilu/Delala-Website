@@ -1,4 +1,4 @@
-import { Controller, Patch, Param, UseGuards } from '@nestjs/common';
+import { Controller, Patch, Param, UseGuards, Get } from '@nestjs/common';
 import { AdminService } from './admin.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -18,5 +18,10 @@ export class AdminController {
   @Patch('reject-company/:id')
   rejectCompany(@Param('id') companyId: string) {
     return this.adminService.rejectCompany(companyId);
+  }
+
+  @Get('pending-companies')
+  getPendingCompanies() {
+    return this.adminService.getPendingCompanies();
   }
 }

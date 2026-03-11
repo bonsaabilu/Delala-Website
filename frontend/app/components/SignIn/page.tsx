@@ -1,11 +1,57 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import styles from "./SignIn.module.css";
 
 const SignIn = () => {
+    const [email, setEmail] = useState("");
+    const [password, setPassword] = useState("");
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const router = useRouter();
+
+    const handleLogin = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        setLoading(true);
+        setError(null);
+
+        try {
+            const res = await fetch('http://localhost:5000/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email, password }),
+            });
+
+            if (!res.ok) {
+                const errorData = await res.json();
+                throw new Error(errorData.message || 'Login failed');
+            }
+
+            const data = await res.json();
+            // Store token and user data
+            localStorage.setItem("access_token", data.access_token);
+            localStorage.setItem("user_role", data.role);
+            localStorage.setItem("user_id", data.user.id);
+
+            // Redirect based on role
+            if (data.role === 'COMPANY') {
+                router.push('/dashboard/company');
+            } else if (data.role === 'ADMIN') {
+                router.push('/dashboard/admin');
+            } else {
+                router.push('/dashboard/user');
+            }
+
+        } catch (err: any) {
+            setError(err.message || 'Invalid credentials');
+        } finally {
+            setLoading(false);
+        }
+    };
+
     return (
         <main className={styles.signInPage}>
             <div className={styles.signInCard}>
@@ -50,14 +96,29 @@ const SignIn = () => {
                     </div>
 
                     {/* Sign In Form */}
-                    <form onSubmit={(e) => e.preventDefault()}>
+                    <form onSubmit={handleLogin}>
+                        {error && <div style={{ color: '#ef4444', backgroundColor: '#fef2f2', padding: '0.75rem', borderRadius: '0.5rem', fontSize: '0.875rem', marginBottom: '1rem' }}>{error}</div>}
                         <div className={styles.inputGroup}>
                             <label htmlFor="email">Email Address</label>
-                            <input type="email" id="email" placeholder="you@example.com" required />
+                            <input
+                                type="email"
+                                id="email"
+                                placeholder="you@example.com"
+                                value={email}
+                                onChange={(e) => setEmail(e.target.value)}
+                                required
+                            />
                         </div>
                         <div className={styles.inputGroup}>
                             <label htmlFor="password">Password</label>
-                            <input type="password" id="password" placeholder="••••••••" required />
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="••••••••"
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                required
+                            />
                         </div>
 
                         {/* Interactive Features for User Experience */}
@@ -69,8 +130,13 @@ const SignIn = () => {
                             <Link href="/forgot" className={styles.forgotPass}>Forgot Password?</Link>
                         </div>
 
-                        <button type="submit" className={styles.loginSubmit}>
-                            Sign In to Portal
+                        <button
+                            type="submit"
+                            className={styles.loginSubmit}
+                            disabled={loading}
+                            style={{ opacity: loading ? 0.7 : 1, cursor: loading ? 'not-allowed' : 'pointer' }}
+                        >
+                            {loading ? 'Processing...' : 'Sign In to Portal'}
                         </button>
                     </form>
 

@@ -8,7 +8,12 @@ export class CompaniesService {
   constructor(private prisma: PrismaService) { }
 
   async create(createCompanyDto: CreateCompanyDto) {
-    return this.prisma.company.create({ data: createCompanyDto });
+    return this.prisma.company.create({
+      data: {
+        ...createCompanyDto,
+        licenseDocument: createCompanyDto.licenseDocument as string || ''
+      }
+    });
   }
 
   async findAll() {
@@ -28,5 +33,43 @@ export class CompaniesService {
 
   async remove(id: string) {
     return this.prisma.company.delete({ where: { id } });
+  }
+
+  // Promotion Management
+  async createPromotion(companyId: string, dto: any) {
+    return this.prisma.promotion.create({
+      data: {
+        ...dto,
+        companyId,
+      },
+    });
+  }
+
+  async updatePromotion(id: string, dto: any) {
+    return this.prisma.promotion.update({
+      where: { id },
+      data: dto,
+    });
+  }
+
+  async deletePromotion(id: string) {
+    return this.prisma.promotion.delete({ where: { id } });
+  }
+
+  async getMyPromotions(companyId: string) {
+    return this.prisma.promotion.findMany({
+      where: { companyId },
+    });
+  }
+
+  async getPublicPromotions(type: string) {
+    return this.prisma.promotion.findMany({
+      where: {
+        type,
+        isVisible: true,
+        company: { status: 'APPROVED' }
+      },
+      include: { company: true }
+    });
   }
 }

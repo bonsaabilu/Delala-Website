@@ -1,5 +1,5 @@
-import { IsEmail, IsString, IsArray, ArrayNotEmpty, MinLength } from 'class-validator';
-import { Type } from 'class-transformer';
+import { IsEmail, IsString, IsArray, ArrayNotEmpty, MinLength, IsOptional } from 'class-validator';
+import { Type, Transform } from 'class-transformer';
 
 export class CreateCompanyDto {
     @IsString()
@@ -17,10 +17,20 @@ export class CreateCompanyDto {
 
     @IsArray()
     @ArrayNotEmpty()
-    @Type(() => String)
+    @Transform(({ value }) => {
+        if (typeof value === 'string') {
+            return value.split(',').map(s => s.trim()).filter(Boolean);
+        }
+        if (Array.isArray(value)) {
+            return value;
+        }
+        return [];
+    })
     countriesSupported: string[];
 
-    // Files handled via Multipart/FormData
-    licenseDocument: any;
+    @IsOptional()
+    licenseDocument?: any;
+
+    @IsOptional()
     registrationDocument?: any;
 }

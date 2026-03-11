@@ -18,7 +18,12 @@ let CompaniesService = class CompaniesService {
         this.prisma = prisma;
     }
     async create(createCompanyDto) {
-        return this.prisma.company.create({ data: createCompanyDto });
+        return this.prisma.company.create({
+            data: {
+                ...createCompanyDto,
+                licenseDocument: createCompanyDto.licenseDocument || ''
+            }
+        });
     }
     async findAll() {
         return this.prisma.company.findMany();
@@ -34,6 +39,38 @@ let CompaniesService = class CompaniesService {
     }
     async remove(id) {
         return this.prisma.company.delete({ where: { id } });
+    }
+    async createPromotion(companyId, dto) {
+        return this.prisma.promotion.create({
+            data: {
+                ...dto,
+                companyId,
+            },
+        });
+    }
+    async updatePromotion(id, dto) {
+        return this.prisma.promotion.update({
+            where: { id },
+            data: dto,
+        });
+    }
+    async deletePromotion(id) {
+        return this.prisma.promotion.delete({ where: { id } });
+    }
+    async getMyPromotions(companyId) {
+        return this.prisma.promotion.findMany({
+            where: { companyId },
+        });
+    }
+    async getPublicPromotions(type) {
+        return this.prisma.promotion.findMany({
+            where: {
+                type,
+                isVisible: true,
+                company: { status: 'APPROVED' }
+            },
+            include: { company: true }
+        });
     }
 };
 exports.CompaniesService = CompaniesService;

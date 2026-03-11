@@ -17,6 +17,10 @@ const common_1 = require("@nestjs/common");
 const companies_service_1 = require("./companies.service");
 const create_company_dto_1 = require("./dto/create-company.dto");
 const update_company_dto_1 = require("./dto/update-company.dto");
+const jwt_auth_guard_1 = require("../auth/guards/jwt-auth.guard");
+const roles_guard_1 = require("../auth/guards/roles.guard");
+const roles_decorator_1 = require("../auth/decorators/roles.decorator");
+const create_promotion_dto_1 = require("./dto/create-promotion.dto");
 let CompaniesController = class CompaniesController {
     companiesService;
     constructor(companiesService) {
@@ -36,6 +40,21 @@ let CompaniesController = class CompaniesController {
     }
     remove(id) {
         return this.companiesService.remove(id);
+    }
+    getPublicPromotions(type) {
+        return this.companiesService.getPublicPromotions(type);
+    }
+    createPromotion(req, dto) {
+        return this.companiesService.createPromotion(req.user.userId, dto);
+    }
+    getMyPromotions(req) {
+        return this.companiesService.getMyPromotions(req.user.userId);
+    }
+    updatePromotion(id, dto) {
+        return this.companiesService.updatePromotion(id, dto);
+    }
+    deletePromotion(id) {
+        return this.companiesService.deletePromotion(id);
     }
 };
 exports.CompaniesController = CompaniesController;
@@ -74,6 +93,51 @@ __decorate([
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], CompaniesController.prototype, "remove", null);
+__decorate([
+    (0, common_1.Get)('public/promotions/:type'),
+    __param(0, (0, common_1.Param)('type')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], CompaniesController.prototype, "getPublicPromotions", null);
+__decorate([
+    (0, common_1.Post)('my/promotions'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)('COMPANY'),
+    __param(0, (0, common_1.Request)()),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object, create_promotion_dto_1.CreatePromotionDto]),
+    __metadata("design:returntype", void 0)
+], CompaniesController.prototype, "createPromotion", null);
+__decorate([
+    (0, common_1.Get)('my/promotions'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)('COMPANY'),
+    __param(0, (0, common_1.Request)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [Object]),
+    __metadata("design:returntype", void 0)
+], CompaniesController.prototype, "getMyPromotions", null);
+__decorate([
+    (0, common_1.Patch)('my/promotions/:id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)('COMPANY'),
+    __param(0, (0, common_1.Param)('id')),
+    __param(1, (0, common_1.Body)()),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String, Object]),
+    __metadata("design:returntype", void 0)
+], CompaniesController.prototype, "updatePromotion", null);
+__decorate([
+    (0, common_1.Delete)('my/promotions/:id'),
+    (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),
+    (0, roles_decorator_1.Roles)('COMPANY'),
+    __param(0, (0, common_1.Param)('id')),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", [String]),
+    __metadata("design:returntype", void 0)
+], CompaniesController.prototype, "deletePromotion", null);
 exports.CompaniesController = CompaniesController = __decorate([
     (0, common_1.Controller)('companies'),
     __metadata("design:paramtypes", [companies_service_1.CompaniesService])

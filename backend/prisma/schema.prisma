@@ -24,17 +24,31 @@ model User {
 }
 
 model Company {
-  id                   String   @id @default(uuid())
+  id                   String      @id @default(uuid())
   companyName          String
-  email                String   @unique
+  email                String      @unique
   phone                String
   password             String
   countriesSupported   String[]
-  licenseDocument      String   // store file path or URL
+  licenseDocument      String?     // store file path or URL
   registrationDocument String?
-  status               String   @default("PENDING") // PENDING | APPROVED | REJECTED
-  role                 String   @default("COMPANY")
-  createdAt            DateTime @default(now())
+  status               String      @default("PENDING") // PENDING | APPROVED | REJECTED
+  role                 String      @default("COMPANY")
+  promotions           Promotion[]
+  createdAt            DateTime    @default(now())
+}
+
+model Promotion {
+  id          String   @id @default(uuid())
+  title       String
+  description String
+  type        String   // STUDY | WORK
+  imageUrl    String?
+  isVisible   Boolean  @default(true)
+  companyId   String
+  company     Company  @relation(fields: [companyId], references: [id])
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
 }
 
 model Admin {

@@ -8,6 +8,7 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppModule = void 0;
 const common_1 = require("@nestjs/common");
+const mailer_1 = require("@nestjs-modules/mailer");
 const app_controller_1 = require("./app.controller");
 const app_service_1 = require("./app.service");
 const user_module_1 = require("./user/user.module");
@@ -20,7 +21,27 @@ let AppModule = class AppModule {
 exports.AppModule = AppModule;
 exports.AppModule = AppModule = __decorate([
     (0, common_1.Module)({
-        imports: [user_module_1.UserModule, auth_module_1.AuthModule, companies_module_1.CompaniesModule, admin_module_1.AdminModule, prisma_module_1.PrismaModule],
+        imports: [
+            user_module_1.UserModule,
+            auth_module_1.AuthModule,
+            companies_module_1.CompaniesModule,
+            admin_module_1.AdminModule,
+            prisma_module_1.PrismaModule,
+            mailer_1.MailerModule.forRoot({
+                transport: {
+                    host: process.env.SMTP_HOST || 'smtp.gmail.com',
+                    port: Number(process.env.SMTP_PORT) || 587,
+                    secure: false,
+                    auth: {
+                        user: process.env.SMTP_USER || 'test@example.com',
+                        pass: process.env.SMTP_PASS || 'password',
+                    },
+                },
+                defaults: {
+                    from: '"Fen Delala Admin" <noreply@fendelala.com>',
+                },
+            }),
+        ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],
     })

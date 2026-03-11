@@ -1,15 +1,53 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./Study.module.css";
 
 const StudyPromotionPage = () => {
+    const [promotions, setPromotions] = useState<any[]>([]);
+
+    useEffect(() => {
+        const fetchPromos = async () => {
+            try {
+                const res = await fetch('http://localhost:5000/companies/public/promotions/STUDY');
+                const data = await res.json();
+                if (Array.isArray(data)) setPromotions(data);
+            } catch (err) { }
+        };
+        fetchPromos();
+    }, []);
+
     return (
         <main className={styles.studyPage}>
-            {/* 1. Hero Promotion Section */}
-            <section className={styles.heroWrapper}>
+            {/* 1. Verified Agencies Promotions */}
+            {promotions.length > 0 && (
+                <section style={{ padding: '6rem 2rem 2rem', background: '#f8fafc', textAlign: 'center' }}>
+                    <h2 style={{ fontSize: '2.5rem', fontWeight: 900, marginBottom: '2rem', color: '#0f172a' }}>Top Verified Agencies</h2>
+                    <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(300px, 1fr))', gap: '2rem', maxWidth: '1200px', margin: '0 auto' }}>
+                        {promotions.map((promo: any) => (
+                            <div key={promo.id} style={{ background: 'white', padding: '2rem', borderRadius: '24px', boxShadow: '0 4px 20px rgba(0,0,0,0.05)', textAlign: 'left', border: '1px solid #e2e8f0' }}>
+                                <div style={{ display: 'flex', alignItems: 'center', gap: '1rem', marginBottom: '1rem' }}>
+                                    <div style={{ width: '50px', height: '50px', background: '#0d9488', borderRadius: '12px', color: 'white', display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 'bold', fontSize: '1.2rem' }}>
+                                        {promo.company.companyName.charAt(0)}
+                                    </div>
+                                    <div>
+                                        <h3 style={{ fontSize: '1.2rem', fontWeight: 800 }}>{promo.company.companyName}</h3>
+                                        <span style={{ fontSize: '0.8rem', color: '#10b981', background: '#ecfdf5', padding: '0.2rem 0.5rem', borderRadius: '8px', fontWeight: 'bold' }}>Verified Partner</span>
+                                    </div>
+                                </div>
+                                <h4 style={{ fontSize: '1.1rem', fontWeight: 700, margin: '1rem 0' }}>{promo.title}</h4>
+                                <p style={{ fontSize: '0.9rem', color: '#64748b', lineHeight: 1.6, marginBottom: '1.5rem' }}>{promo.description}</p>
+                                <a href="#apply" style={{ display: 'block', textAlign: 'center', background: '#0f172a', color: 'white', padding: '0.8rem', borderRadius: '12px', fontWeight: 700, textDecoration: 'none' }}>Contact Agency</a>
+                            </div>
+                        ))}
+                    </div>
+                </section>
+            )}
+
+            {/* 2. Hero Promotion Section */}
+            <section className={styles.heroWrapper} style={{ marginTop: promotions.length > 0 ? '0' : '5rem' }}>
                 <div className={styles.heroBg}>
                     <Image
                         src="/images/study_abroad.png"

@@ -9,9 +9,16 @@ import styles from "./Navbar.module.css";
 const Navbar = () => {
     const [isScrolled, setIsScrolled] = useState(false);
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+    const [isLoggedIn, setIsLoggedIn] = useState(false);
+    const [userRole, setUserRole] = useState<string | null>(null);
     const pathname = usePathname();
 
     useEffect(() => {
+        const token = localStorage.getItem("access_token");
+        const role = localStorage.getItem("user_role");
+        setIsLoggedIn(!!token);
+        setUserRole(role);
+
         const handleScroll = () => {
             setIsScrolled(window.scrollY > 20);
         };
@@ -72,16 +79,45 @@ const Navbar = () => {
                         >
                             About Us
                         </Link>
+                        {isLoggedIn && (
+                            <Link
+                                href={userRole === 'COMPANY' ? "/dashboard/company" : "/dashboard/user"}
+                                className={pathname.startsWith("/dashboard") ? styles.active : ""}
+                            >
+                                Dashboard
+                            </Link>
+                        )}
                     </div>
 
                     {/* Auth Buttons */}
                     <div className={styles.authButtons}>
-                        <Link href="/signin">
-                            <button className={styles.loginBtn}>Sign In</button>
-                        </Link>
-                        <Link href="/register">
-                            <button className={styles.signUpBtn}>Get Started</button>
-                        </Link>
+                        {!isLoggedIn ? (
+                            <>
+                                <Link href="/signin">
+                                    <button className={styles.loginBtn}>Sign In</button>
+                                </Link>
+                                <Link href="/register">
+                                    <button className={styles.signUpBtn}>Get Started</button>
+                                </Link>
+                            </>
+                        ) : (
+                            <Link href="/dashboard/user/profile">
+                                <div style={{
+                                    width: '38px',
+                                    height: '38px',
+                                    borderRadius: '50%',
+                                    background: '#0d9488',
+                                    color: 'white',
+                                    display: 'flex',
+                                    alignItems: 'center',
+                                    justifyContent: 'center',
+                                    fontWeight: 'bold',
+                                    cursor: 'pointer'
+                                }}>
+                                    {userRole === 'COMPANY' ? 'C' : 'U'}
+                                </div>
+                            </Link>
+                        )}
                     </div>
 
                     {/* Mobile Menu Button */}
@@ -152,10 +188,25 @@ const Navbar = () => {
                     >
                         About Us
                     </Link>
+                    {isLoggedIn && (
+                        <Link
+                            href={userRole === 'COMPANY' ? "/dashboard/company" : "/dashboard/user"}
+                            className={`${styles.mobileLink} ${pathname.startsWith("/dashboard") ? styles.active : ""}`}
+                            onClick={toggleMobileMenu}
+                        >
+                            Dashboard
+                        </Link>
+                    )}
 
                     <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '1rem' }}>
-                        <button className={styles.loginBtn} style={{ width: '100%' }}>Sign In</button>
-                        <button className={styles.signUpBtn} style={{ width: '100%' }}>Get Started</button>
+                        {!isLoggedIn ? (
+                            <>
+                                <Link href="/signin" onClick={toggleMobileMenu} className={styles.loginBtn} style={{ textAlign: 'center' }}>Sign In</Link>
+                                <Link href="/register" onClick={toggleMobileMenu} className={styles.signUpBtn} style={{ textAlign: 'center' }}>Get Started</Link>
+                            </>
+                        ) : (
+                            <button onClick={() => { localStorage.clear(); window.location.href = "/signin"; }} className={styles.loginBtn} style={{ width: '100%', color: '#ef4444' }}>Logout</button>
+                        )}
                     </div>
                 </div>
             </div>

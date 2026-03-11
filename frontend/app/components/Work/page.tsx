@@ -1,45 +1,28 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./Work.module.css";
 
 const WorkPromotionPage = () => {
-    const verifiedConsultants = [
-        {
-            id: 1,
-            name: "Dr. Abebe Kebede",
-            specialty: "Middle East Labor Market",
-            description: "Expert in securing legal work permits for healthcare and engineering professionals in Qatar, UAE, and KSA.",
-            location: "Addis Ababa, ET",
-            experience: "12+ Years",
-            image: "/images/work_abroad.png" // Placeholder
-        },
-        {
-            id: 2,
-            name: "Ms. Hirut Teshome",
-            specialty: "European Skilled Migration",
-            description: "Specializing in Germany's 'Opportunity Card' and vocational training placements for Ethiopian youth.",
-            location: "Addis Ababa, ET",
-            experience: "8+ Years",
-            image: "/images/study_abroad.png" // Placeholder
-        },
-        {
-            id: 3,
-            name: "Mr. Samuel Alemu",
-            specialty: "North American Placements",
-            description: "Connecting skilled tradespeople and hospitality professionals with employers in Canada and the USA.",
-            location: "Dire Dawa, ET",
-            experience: "10+ Years",
-            image: "/images/visa_services.png" // Placeholder
-        }
-    ];
+    const [promotions, setPromotions] = useState<any[]>([]);
+
+    useEffect(() => {
+        const fetchPromos = async () => {
+            try {
+                const res = await fetch('http://localhost:5000/companies/public/promotions/WORK');
+                const data = await res.json();
+                if (Array.isArray(data)) setPromotions(data);
+            } catch (err) { }
+        };
+        fetchPromos();
+    }, []);
 
     return (
         <main className={styles.workPage}>
             {/* 1. Hero Section */}
-            <section className={styles.heroWrapper}>
+            <section className={styles.heroWrapper} style={{ marginTop: promotions.length > 0 ? '0' : '5rem' }}>
                 <div className={styles.heroBg}>
                     <Image
                         src="/images/work_abroad.png"
@@ -94,24 +77,19 @@ const WorkPromotionPage = () => {
                 </div>
 
                 <div className={styles.consultantGrid}>
-                    {verifiedConsultants.map((consultant) => (
-                        <div key={consultant.id} className={styles.consultantCard}>
-                            <div className={styles.imageWrapper}>
+                    {promotions.map((promo: any) => (
+                        <div key={promo.id} className={styles.consultantCard}>
+                            <div className={styles.imageWrapper} style={{ minHeight: '150px', background: '#e2e8f0', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                                 <div className={styles.verifiedTrophy}>
                                     <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L15.09 8.26L22 9.27L17 14.14L18.18 21.02L12 17.77L5.82 21.02L7 14.14L2 9.27L8.91 8.26L12 2Z" /></svg>
-                                    PLATINUM VERIFIED
+                                    VERIFIED AGENCY
                                 </div>
-                                <Image
-                                    src={consultant.image}
-                                    alt={consultant.name}
-                                    fill
-                                    style={{ objectFit: 'cover' }}
-                                />
+                                <h2 style={{ color: '#64748b' }}>{promo.company.companyName}</h2>
                             </div>
                             <div className={styles.consultantInfo}>
-                                <span className={styles.specialty}>{consultant.specialty}</span>
-                                <h4>{consultant.name}</h4>
-                                <p>{consultant.description}</p>
+                                <span className={styles.specialty}>{promo.title}</span>
+                                <h4>{promo.company.companyName}</h4>
+                                <p>{promo.description}</p>
 
                                 <div className={styles.trustBadges}>
                                     <div className={styles.badge}>
@@ -124,10 +102,11 @@ const WorkPromotionPage = () => {
                                     </div>
                                 </div>
 
-                                <button className={styles.viewProfileBtn}>Request Case Review</button>
+                                <button className={styles.viewProfileBtn}>Contact Agency</button>
                             </div>
                         </div>
                     ))}
+                    {promotions.length === 0 && <p style={{ gridColumn: '1 / -1', textAlign: 'center', padding: '3rem', color: '#64748b' }}>No verified work abroad promotions available yet.</p>}
                 </div>
             </section>
 

@@ -42,7 +42,23 @@ __decorate([
 __decorate([
     (0, class_validator_1.IsArray)(),
     (0, class_validator_1.ArrayNotEmpty)(),
-    (0, class_transformer_1.Type)(() => String),
+    (0, class_transformer_1.Transform)(({ value }) => {
+        if (typeof value === 'string') {
+            return value.split(',').map(s => s.trim()).filter(Boolean);
+        }
+        if (Array.isArray(value)) {
+            return value;
+        }
+        return [];
+    }),
     __metadata("design:type", Array)
 ], CreateCompanyDto.prototype, "countriesSupported", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
+], CreateCompanyDto.prototype, "licenseDocument", void 0);
+__decorate([
+    (0, class_validator_1.IsOptional)(),
+    __metadata("design:type", Object)
+], CreateCompanyDto.prototype, "registrationDocument", void 0);
 //# sourceMappingURL=create-company.dto.js.map

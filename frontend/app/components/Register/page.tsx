@@ -3,10 +3,94 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import styles from "./Register.module.css";
 
 const Register = () => {
     const [userType, setUserType] = useState<"candidate" | "company">("candidate");
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState<string | null>(null);
+    const [success, setSuccess] = useState(false);
+
+    // File state for preview
+    const [licenseFile, setLicenseFile] = useState<File | null>(null);
+    const [regFile, setRegFile] = useState<File | null>(null);
+
+    const router = useRouter();
+
+    const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+        e.preventDefault();
+        setLoading(true);
+        setError(null);
+        setSuccess(false);
+
+        const formData = new FormData(e.currentTarget);
+
+        try {
+            if (userType === 'candidate') {
+                const payload = {
+                    fullName: formData.get('fullName'),
+                    email: formData.get('email'),
+                    phone: formData.get('phone'),
+                    password: formData.get('password'),
+                    hasPassport: formData.get('hasPassport') === 'on',
+                };
+
+                const res = await fetch('http://localhost:5000/auth/register/user', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload),
+                });
+
+                if (!res.ok) {
+                    const errorData = await res.json();
+                    throw new Error(errorData.message?.[0] || errorData.message || 'Registration failed');
+                }
+            } else {
+                if (!licenseFile || licenseFile.size === 0) {
+                    throw new Error('License file is required');
+                }
+
+                const submitFormData = new FormData();
+                submitFormData.append('companyName', formData.get('companyName') as string);
+                submitFormData.append('email', formData.get('email') as string);
+                submitFormData.append('phone', formData.get('phone') as string);
+                submitFormData.append('password', formData.get('password') as string);
+
+                const countriesRaw = formData.get('countriesSupported') as string;
+                if (countriesRaw) {
+                    const countries = countriesRaw.split(',').map((c) => c.trim()).filter(c => c);
+                    countries.forEach((c) => submitFormData.append('countriesSupported', c));
+                }
+
+                submitFormData.append('licenseFile', licenseFile);
+
+                if (regFile && regFile.size > 0) {
+                    submitFormData.append('registrationDocument', regFile);
+                }
+
+                const res = await fetch('http://localhost:5000/auth/register/company', {
+                    method: 'POST',
+                    body: submitFormData,
+                });
+
+                if (!res.ok) {
+                    const errorData = await res.json();
+                    throw new Error(errorData.message?.[0] || errorData.message || 'Registration failed');
+                }
+            }
+
+            setSuccess(true);
+            setTimeout(() => {
+                router.push('/signin');
+            }, 2000);
+
+        } catch (err: any) {
+            setError(err.message || 'Something went wrong');
+        } finally {
+            setLoading(false);
+        }
+    };
 
     return (
         <main className={styles.registerPage}>
@@ -55,46 +139,112 @@ const Register = () => {
                     </div>
 
                     {/* Registration Form */}
-                    <form className={styles.inputGrid} onSubmit={(e) => e.preventDefault()}>
-                        <div className={styles.inputGroup}>
-                            <label htmlFor="fullname">Full Name</label>
-                            <input type="text" id="fullname" placeholder="Abebe Bikila" required />
-                        </div>
+                    <form className={styles.inputGrid} onSubmit={handleSubmit}>
+                        {error && <div style={{ color: '#ef4444', backgroundColor: '#fef2f2', padding: '0.75rem', borderRadius: '0.5rem', fontSize: '0.875rem', gridColumn: '1 / -1' }}>{error}</div>}
+                        {success && <div style={{ color: '#10b981', backgroundColor: '#ecfdf5', padding: '0.75rem', borderRadius: '0.5rem', fontSize: '0.875rem', gridColumn: '1 / -1' }}>Registration successful! Redirecting...</div>}
+                        {userType === 'candidate' && (
+                            <div className={styles.inputGroup}>
+                                <label htmlFor="fullName">Full Name</label>
+                                <input type="text" id="fullName" name="fullName" placeholder="Abebe Bikila" required />
+                            </div>
+                        )}
 
                         {userType === 'company' && (
-                            <>
-                                <div className={styles.inputGroup}>
-                                    <label htmlFor="company">Company Name</label>
-                                    <input type="text" id="company" placeholder="EthioGlobal Consultancy" required />
-                                </div>
-                                <div className={styles.uploadGroup}>
-                                    <label className={styles.uploadLabel}>Supporting Documents (License, Registration)</label>
-                                    <div className={styles.uploadArea} onClick={() => document.getElementById('fileUpload')?.click()}>
-                                        <div className={styles.uploadIcon}>
-                                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
-                                        </div>
-                                        <span><b>Click to upload</b> or drag and drop</span>
-                                        <span style={{ fontSize: '0.75rem', marginTop: '4px' }}>PDF, JPG or PNG (Max 10MB)</span>
-                                        <input type="file" id="fileUpload" style={{ display: 'none' }} multiple />
-                                    </div>
-                                </div>
-                            </>
+                            <div className={styles.inputGroup}>
+                                <label htmlFor="companyName">Company Name</label>
+                                <input type="text" id="companyName" name="companyName" placeholder="EthioGlobal Consultancy" required />
+                            </div>
                         )}
 
                         <div className={styles.inputGroup}>
                             <label htmlFor="email">Email Address</label>
-                            <input type="email" id="email" placeholder="abebe@example.com" required />
+                            <input type="email" id="email" name="email" placeholder="abebe@example.com" required />
                         </div>
 
                         <div className={styles.inputGroup}>
                             <label htmlFor="phone">Phone Number</label>
-                            <input type="tel" id="phone" placeholder="+251 911 000 000" required />
+                            <input type="tel" id="phone" name="phone" placeholder="+251 911 000 000" required />
                         </div>
 
                         <div className={styles.inputGroup}>
                             <label htmlFor="password">Password</label>
-                            <input type="password" id="password" placeholder="••••••••" required />
+                            <input type="password" id="password" name="password" placeholder="••••••••" required />
                         </div>
+
+                        {userType === 'candidate' && (
+                            <div className={styles.termsContainer} style={{ marginTop: '0.5rem', marginBottom: '0.5rem' }}>
+                                <input type="checkbox" id="hasPassport" name="hasPassport" />
+                                <label htmlFor="hasPassport">
+                                    I have a valid passport
+                                </label>
+                            </div>
+                        )}
+
+                        {userType === 'company' && (
+                            <>
+                                <div className={styles.inputGroup}>
+                                    <label htmlFor="countriesSupported">Countries Supported (comma separated)</label>
+                                    <input type="text" id="countriesSupported" name="countriesSupported" placeholder="USA, Canada, UK" required />
+                                </div>
+                                <div className={styles.uploadGroup}>
+                                    <label className={styles.uploadLabel}>License Document (Required)</label>
+                                    <div className={styles.uploadArea} onClick={() => document.getElementById('licenseFile')?.click()}>
+                                        {licenseFile && licenseFile.type.startsWith('image/') ? (
+                                            <div style={{ marginTop: '0.5rem', marginBottom: '0.5rem', width: '100%', display: 'flex', justifyContent: 'center' }}>
+                                                <img
+                                                    src={URL.createObjectURL(licenseFile)}
+                                                    alt="License Preview"
+                                                    style={{ maxHeight: '120px', borderRadius: '0.375rem', objectFit: 'contain' }}
+                                                />
+                                            </div>
+                                        ) : (
+                                            <div className={styles.uploadIcon}>
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={licenseFile ? "#10b981" : "currentColor"} strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
+                                            </div>
+                                        )}
+                                        <span>{licenseFile ? <b>{licenseFile.name}</b> : <b>Click to upload License</b>} {licenseFile ? '' : 'or drag and drop'}</span>
+                                        {!licenseFile && <span style={{ fontSize: '0.75rem', marginTop: '4px' }}>PDF, JPG or PNG (Max 10MB)</span>}
+                                        <input
+                                            type="file"
+                                            id="licenseFile"
+                                            name="licenseFile"
+                                            accept=".pdf, image/*"
+                                            style={{ display: 'none' }}
+                                            onChange={(e) => setLicenseFile(e.target.files?.[0] || null)}
+                                            required
+                                        />
+                                    </div>
+                                </div>
+                                <div className={styles.uploadGroup}>
+                                    <label className={styles.uploadLabel}>Registration Document (Optional)</label>
+                                    <div className={styles.uploadArea} onClick={() => document.getElementById('registrationDocument')?.click()}>
+                                        {regFile && regFile.type.startsWith('image/') ? (
+                                            <div style={{ marginTop: '0.5rem', marginBottom: '0.5rem', width: '100%', display: 'flex', justifyContent: 'center' }}>
+                                                <img
+                                                    src={URL.createObjectURL(regFile)}
+                                                    alt="Registration Preview"
+                                                    style={{ maxHeight: '120px', borderRadius: '0.375rem', objectFit: 'contain' }}
+                                                />
+                                            </div>
+                                        ) : (
+                                            <div className={styles.uploadIcon}>
+                                                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke={regFile ? "#10b981" : "currentColor"} strokeWidth="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="17 8 12 3 7 8" /><line x1="12" y1="3" x2="12" y2="15" /></svg>
+                                            </div>
+                                        )}
+                                        <span>{regFile ? <b>{regFile.name}</b> : <b>Click to upload Registration</b>} {regFile ? '' : 'or drag and drop'}</span>
+                                        {!regFile && <span style={{ fontSize: '0.75rem', marginTop: '4px' }}>PDF, JPG or PNG (Max 10MB)</span>}
+                                        <input
+                                            type="file"
+                                            id="registrationDocument"
+                                            name="registrationDocument"
+                                            accept=".pdf, image/*"
+                                            style={{ display: 'none' }}
+                                            onChange={(e) => setRegFile(e.target.files?.[0] || null)}
+                                        />
+                                    </div>
+                                </div>
+                            </>
+                        )}
 
                         <div className={styles.termsContainer}>
                             <input type="checkbox" id="terms" required />
@@ -103,8 +253,8 @@ const Register = () => {
                             </label>
                         </div>
 
-                        <button type="submit" className={styles.registerSubmit}>
-                            {userType === 'candidate' ? 'Create Candidate Account' : 'Register Consultancy Agency'}
+                        <button type="submit" className={styles.registerSubmit} disabled={loading} style={{ opacity: loading ? 0.7 : 1, cursor: loading ? 'not-allowed' : 'pointer' }}>
+                            {loading ? 'Processing...' : (userType === 'candidate' ? 'Create Candidate Account' : 'Register Consultancy Agency')}
                         </button>
                     </form>
 
