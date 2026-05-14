@@ -22,3 +22,10 @@ Active development.
 - Company dashboards to post promotions and manage applicants
 - Subscriptions and payments for premium listings
 
+## Tech Stack
+- Frontend: Next.js (App Router), React, Tailwind CSS
+- Backend: NestJS, Prisma ORM, PostgreSQL
+- Authentication: JWT / Supabase (helpers exist)
+- Deployment: Vercel (frontend), Render/Heroku or self-hosted (backend)
+
+
