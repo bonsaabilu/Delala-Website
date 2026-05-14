@@ -1,0 +1,17 @@
+# Delala Website
+
+Delala Website is a platform connecting job seekers and companies for international work and study opportunities. This repository contains the frontend (Next.js) and backend (NestJS + Prisma) for the project.
+
+## Quick Links
+- Frontend: `frontend/`
+- Backend: `backend/`
+
+## Short Description
+Delala helps users discover opportunities abroad, submit applications, and manage company promotions and subscriptions.
+
+## Status
+Active development.
+
+---
+
+*(This README will be expanded in incremental commits)*
