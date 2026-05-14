@@ -15,3 +15,10 @@ Active development.
 ---
 
 *(This README will be expanded in incremental commits)*
+
+## Features
+- Browse curated work & study abroad opportunities
+- Apply to positions and track application status
+- Company dashboards to post promotions and manage applicants
+- Subscriptions and payments for premium listings
+
