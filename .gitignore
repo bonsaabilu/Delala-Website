@@ -15,4 +15,7 @@ frontend/node_modules/
 *.tsbuildinfo
 /.idea/
 .vscode/
-uploads/
+uploads/.env.local
+.env.development.local
+.env.test.local
+.env.production.local
