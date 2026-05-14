@@ -1,3 +1,17 @@
+# Backend
+
+This folder contains the NestJS backend for the Delala project.
+
+Quick start:
+
+- Install: `cd backend && npm install`
+- Dev: `npm run start:dev`
+- Build: `npm run build`
+
+Relevant files:
+- `src/` - TypeScript source
+- `dist/` - compiled output
+- `prisma/` - database schema and migrations
 <p align="center">
   <a href="http://nestjs.com/" target="blank"><img src="https://nestjs.com/img/logo-small.svg" width="120" alt="Nest Logo" /></a>
 </p>
