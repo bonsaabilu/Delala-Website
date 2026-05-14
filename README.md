@@ -48,4 +48,13 @@ cd backend
 npm run start:dev
 ```
 
+## Frontend details
+- The frontend lives in `frontend/` and is a Next.js app using the App Router.
+- To run frontend locally:
+
+```bash
+cd frontend
+npm run dev
+```
+
 
