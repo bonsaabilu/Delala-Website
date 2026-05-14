@@ -28,4 +28,14 @@ Active development.
 - Authentication: JWT / Supabase (helpers exist)
 - Deployment: Vercel (frontend), Render/Heroku or self-hosted (backend)
 
+## Local Setup
+1. Install dependencies for both projects:
+
+```bash
+cd backend && npm install
+cd ../frontend && npm install
+```
+
+2. Configure environment variables (see `backend/.env.example` and `frontend/.env.example` if present).
+
 
