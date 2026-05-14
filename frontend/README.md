@@ -1,3 +1,16 @@
+# Frontend
+
+This folder contains the Next.js frontend for the Delala project.
+
+Quick start:
+
+- Install: `cd frontend && npm install`
+- Dev: `npm run dev`
+- Build: `npm run build`
+
+Files:
+- `app/` - Next.js app routes and components
+- `public/` - static assets
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
 ## Getting Started
