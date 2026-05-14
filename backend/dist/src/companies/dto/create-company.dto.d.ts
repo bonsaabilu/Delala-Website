@@ -4,6 +4,9 @@ export declare class CreateCompanyDto {
     phone: string;
     password: string;
     countriesSupported: string[];
+    description?: string;
+    logoUrl?: string;
+    videoUrl?: string;
     licenseDocument?: any;
     registrationDocument?: any;
 }

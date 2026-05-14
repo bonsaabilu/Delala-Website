@@ -7,7 +7,14 @@ export declare class AuthService {
     private jwtService;
     private supabase;
     constructor(prisma: PrismaService, jwtService: JwtService);
-    registerUser(dto: CreateUserDto): Promise<string>;
+    registerUser(dto: CreateUserDto): Promise<{
+        access_token: string;
+        role: string;
+        user: {
+            email: string;
+            id: string;
+        };
+    }>;
     private uploadToSupabase;
     registerCompany(dto: CreateCompanyDto, licenseFile: Express.Multer.File, registrationFile?: Express.Multer.File): Promise<{
         message: string;
@@ -21,4 +28,9 @@ export declare class AuthService {
         };
     }>;
     private generateJwt;
+    private generateRandomToken;
+    private sendVerificationEmail;
+    verifyEmail(token: string): Promise<{
+        message: string;
+    }>;
 }

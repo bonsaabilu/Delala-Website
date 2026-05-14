@@ -8,7 +8,6 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.AppModule = void 0;
 const common_1 = require("@nestjs/common");
-const mailer_1 = require("@nestjs-modules/mailer");
 const app_controller_1 = require("./app.controller");
 const app_service_1 = require("./app.service");
 const user_module_1 = require("./user/user.module");
@@ -16,6 +15,12 @@ const auth_module_1 = require("./auth/auth.module");
 const companies_module_1 = require("./companies/companies.module");
 const admin_module_1 = require("./admin/admin.module");
 const prisma_module_1 = require("./prisma/prisma.module");
+const applications_module_1 = require("./applications/applications.module");
+const appointments_module_1 = require("./appointments/appointments.module");
+const testimonials_module_1 = require("./testimonials/testimonials.module");
+const subscriptions_module_1 = require("./subscriptions/subscriptions.module");
+const payments_module_1 = require("./payments/payments.module");
+const messages_module_1 = require("./messages/messages.module");
 let AppModule = class AppModule {
 };
 exports.AppModule = AppModule;
@@ -27,20 +32,12 @@ exports.AppModule = AppModule = __decorate([
             companies_module_1.CompaniesModule,
             admin_module_1.AdminModule,
             prisma_module_1.PrismaModule,
-            mailer_1.MailerModule.forRoot({
-                transport: {
-                    host: process.env.SMTP_HOST || 'smtp.gmail.com',
-                    port: Number(process.env.SMTP_PORT) || 587,
-                    secure: false,
-                    auth: {
-                        user: process.env.SMTP_USER || 'test@example.com',
-                        pass: process.env.SMTP_PASS || 'password',
-                    },
-                },
-                defaults: {
-                    from: '"Fen Delala Admin" <noreply@fendelala.com>',
-                },
-            }),
+            applications_module_1.ApplicationsModule,
+            appointments_module_1.AppointmentsModule,
+            testimonials_module_1.TestimonialsModule,
+            subscriptions_module_1.SubscriptionsModule,
+            payments_module_1.PaymentsModule,
+            messages_module_1.MessagesModule,
         ],
         controllers: [app_controller_1.AppController],
         providers: [app_service_1.AppService],

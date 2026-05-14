@@ -1,9 +1,8 @@
 import { PrismaService } from '../prisma/prisma.service';
-import { MailerService } from '@nestjs-modules/mailer';
 export declare class AdminService {
     private prisma;
-    private mailerService;
-    constructor(prisma: PrismaService, mailerService: MailerService);
+    private resend;
+    constructor(prisma: PrismaService);
     approveCompany(companyId: string): Promise<{
         id: string;
         email: string;
@@ -13,9 +12,13 @@ export declare class AdminService {
         phone: string;
         companyName: string;
         countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
         licenseDocument: string | null;
         registrationDocument: string | null;
         status: string;
+        approvedAt: Date | null;
     }>;
     rejectCompany(companyId: string): Promise<{
         id: string;
@@ -26,9 +29,13 @@ export declare class AdminService {
         phone: string;
         companyName: string;
         countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
         licenseDocument: string | null;
         registrationDocument: string | null;
         status: string;
+        approvedAt: Date | null;
     }>;
     getPendingCompanies(): Promise<{
         id: string;
@@ -39,8 +46,29 @@ export declare class AdminService {
         phone: string;
         companyName: string;
         countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
         licenseDocument: string | null;
         registrationDocument: string | null;
         status: string;
+        approvedAt: Date | null;
+    }[]>;
+    getApprovedCompanies(): Promise<{
+        id: string;
+        email: string;
+        password: string;
+        role: string;
+        createdAt: Date;
+        phone: string;
+        companyName: string;
+        countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
+        licenseDocument: string | null;
+        registrationDocument: string | null;
+        status: string;
+        approvedAt: Date | null;
     }[]>;
 }

@@ -5,7 +5,14 @@ import { LoginDto } from './dto/login.dto';
 export declare class AuthController {
     private readonly authService;
     constructor(authService: AuthService);
-    registerUser(createUserDto: CreateUserDto): Promise<string>;
+    registerUser(createUserDto: CreateUserDto): Promise<{
+        access_token: string;
+        role: string;
+        user: {
+            email: string;
+            id: string;
+        };
+    }>;
     registerCompany(createCompanyDto: CreateCompanyDto, files: {
         licenseFile?: Express.Multer.File[];
         registrationDocument?: Express.Multer.File[];
@@ -19,5 +26,8 @@ export declare class AuthController {
             email: any;
             id: any;
         };
+    }>;
+    verifyEmail(token: string): Promise<{
+        message: string;
     }>;
 }

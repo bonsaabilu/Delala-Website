@@ -63,9 +63,16 @@ let AuthService = class AuthService {
     }
     async registerUser(dto) {
         const hashed = await bcrypt.hash(dto.password, 10);
+        const token = this.generateRandomToken();
         try {
-            const user = await this.prisma.user.create({ data: { ...dto, password: hashed } });
-            return this.generateJwt(user.id, user.role);
+            const user = await this.prisma.user.create({
+                data: { ...dto, password: hashed, isEmailVerified: true },
+            });
+            return {
+                access_token: this.generateJwt(user.id, user.role),
+                role: user.role,
+                user: { email: user.email, id: user.id }
+            };
         }
         catch (error) {
             if (error.code === 'P2002') {
@@ -146,6 +153,35 @@ let AuthService = class AuthService {
     }
     generateJwt(id, role) {
         return this.jwtService.sign({ sub: id, role });
+    }
+    generateRandomToken() {
+        return require('crypto').randomBytes(32).toString('hex');
+    }
+    async sendVerificationEmail(email, token) {
+        if (!process.env.RESEND_API_KEY)
+            return;
+        const resend = new (require('resend')).Resend(process.env.RESEND_API_KEY);
+        try {
+            await resend.emails.send({
+                from: 'Fenet Delala <onboarding@resend.dev>',
+                to: email,
+                subject: 'Please verify your email',
+                text: `Click the link to verify your account: ${process.env.APP_URL}/verify-email?token=${token}`,
+            });
+        }
+        catch (e) {
+            console.error('verification email failed', e);
+        }
+    }
+    async verifyEmail(token) {
+        const user = await this.prisma.user.findFirst({ where: { emailVerificationToken: token } });
+        if (!user)
+            throw new Error('Invalid or expired token');
+        await this.prisma.user.update({
+            where: { id: user.id },
+            data: { isEmailVerified: true, emailVerificationToken: null },
+        });
+        return { message: 'Email verified' };
     }
 };
 exports.AuthService = AuthService;

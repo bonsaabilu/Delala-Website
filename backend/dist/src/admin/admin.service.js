@@ -12,29 +12,40 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.AdminService = void 0;
 const common_1 = require("@nestjs/common");
 const prisma_service_1 = require("../prisma/prisma.service");
-const mailer_1 = require("@nestjs-modules/mailer");
+const resend_1 = require("resend");
 let AdminService = class AdminService {
     prisma;
-    mailerService;
-    constructor(prisma, mailerService) {
+    resend;
+    constructor(prisma) {
         this.prisma = prisma;
-        this.mailerService = mailerService;
+        this.resend = new resend_1.Resend(process.env.RESEND_API_KEY);
     }
     async approveCompany(companyId) {
         const updated = await this.prisma.company.update({
             where: { id: companyId },
-            data: { status: 'APPROVED' },
+            data: { status: 'APPROVED', approvedAt: new Date() },
         });
         try {
-            await this.mailerService.sendMail({
-                to: updated.email,
-                subject: 'Fenet Delala - Registration Approved!',
-                text: `Hello ${updated.companyName},\n\nYour registration with Fenet Delala has been APPROVED!\nYou can now log in to your dashboard to post opportunities and create promotions.\n\nBest,\nAdmin Team`,
-            });
-            console.log('Approval email sent to', updated.email);
+            if (process.env.RESEND_API_KEY) {
+                const { data, error } = await this.resend.emails.send({
+                    from: 'Fenet Delala <onboarding@resend.dev>',
+                    to: updated.email,
+                    subject: 'Fenet Delala - Registration Approved!',
+                    text: `Hello ${updated.companyName},\n\nYour registration with Fenet Delala has been APPROVED!\nYou can now log in to your dashboard to post opportunities and create promotions.\n\nBest,\nAdmin Team`,
+                });
+                if (error) {
+                    console.error('Resend API Error (Approval):', error);
+                }
+                else {
+                    console.log('Approval email sent via Resend to', updated.email, data);
+                }
+            }
+            else {
+                console.log('RESEND_API_KEY not found. Skipping email sending.');
+            }
         }
         catch (e) {
-            console.error('Failed to send approval email:', e);
+            console.error('Failed to send approval email via Resend:', e);
         }
         return updated;
     }
@@ -44,15 +55,26 @@ let AdminService = class AdminService {
             data: { status: 'REJECTED' },
         });
         try {
-            await this.mailerService.sendMail({
-                to: updated.email,
-                subject: 'Fenet Delala - Registration Rejected',
-                text: `Hello ${updated.companyName},\n\nUnfortunately, your registration with Fenet Delala has been REJECTED. Please contact support if you believe this is a mistake or need more clarification.\n\nBest,\nAdmin Team`,
-            });
-            console.log('Rejection email sent to', updated.email);
+            if (process.env.RESEND_API_KEY) {
+                const { data, error } = await this.resend.emails.send({
+                    from: 'Fenet Delala <onboarding@resend.dev>',
+                    to: updated.email,
+                    subject: 'Fenet Delala - Registration Rejected',
+                    text: `Hello ${updated.companyName},\n\nUnfortunately, your registration with Fenet Delala has been REJECTED. Please contact support if you believe this is a mistake or need more clarification.\n\nBest,\nAdmin Team`,
+                });
+                if (error) {
+                    console.error('Resend API Error (Rejection):', error);
+                }
+                else {
+                    console.log('Rejection email sent via Resend to', updated.email, data);
+                }
+            }
+            else {
+                console.log('RESEND_API_KEY not found. Skipping email sending.');
+            }
         }
         catch (e) {
-            console.error('Failed to send rejection email:', e);
+            console.error('Failed to send rejection email via Resend:', e);
         }
         return updated;
     }
@@ -61,11 +83,16 @@ let AdminService = class AdminService {
             where: { status: 'PENDING' },
         });
     }
+    async getApprovedCompanies() {
+        return this.prisma.company.findMany({
+            where: { status: 'APPROVED' },
+            orderBy: { approvedAt: 'desc' },
+        });
+    }
 };
 exports.AdminService = AdminService;
 exports.AdminService = AdminService = __decorate([
     (0, common_1.Injectable)(),
-    __metadata("design:paramtypes", [prisma_service_1.PrismaService,
-        mailer_1.MailerService])
+    __metadata("design:paramtypes", [prisma_service_1.PrismaService])
 ], AdminService);
 //# sourceMappingURL=admin.service.js.map

@@ -14,9 +14,13 @@ export declare class CompaniesController {
         phone: string;
         companyName: string;
         countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
         licenseDocument: string | null;
         registrationDocument: string | null;
         status: string;
+        approvedAt: Date | null;
     }>;
     findAll(): Promise<{
         id: string;
@@ -27,9 +31,13 @@ export declare class CompaniesController {
         phone: string;
         companyName: string;
         countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
         licenseDocument: string | null;
         registrationDocument: string | null;
         status: string;
+        approvedAt: Date | null;
     }[]>;
     findOne(id: string): Promise<{
         id: string;
@@ -40,9 +48,13 @@ export declare class CompaniesController {
         phone: string;
         companyName: string;
         countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
         licenseDocument: string | null;
         registrationDocument: string | null;
         status: string;
+        approvedAt: Date | null;
     } | null>;
     update(id: string, updateCompanyDto: UpdateCompanyDto): Promise<{
         id: string;
@@ -53,9 +65,13 @@ export declare class CompaniesController {
         phone: string;
         companyName: string;
         countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
         licenseDocument: string | null;
         registrationDocument: string | null;
         status: string;
+        approvedAt: Date | null;
     }>;
     remove(id: string): Promise<{
         id: string;
@@ -66,9 +82,13 @@ export declare class CompaniesController {
         phone: string;
         companyName: string;
         countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
         licenseDocument: string | null;
         registrationDocument: string | null;
         status: string;
+        approvedAt: Date | null;
     }>;
     getPublicPromotions(type: string): Promise<({
         company: {
@@ -80,15 +100,19 @@ export declare class CompaniesController {
             phone: string;
             companyName: string;
             countriesSupported: string[];
+            description: string | null;
+            logoUrl: string | null;
+            videoUrl: string | null;
             licenseDocument: string | null;
             registrationDocument: string | null;
             status: string;
+            approvedAt: Date | null;
         };
     } & {
         id: string;
         createdAt: Date;
-        title: string;
         description: string;
+        title: string;
         type: string;
         imageUrl: string | null;
         isVisible: boolean;
@@ -98,8 +122,8 @@ export declare class CompaniesController {
     createPromotion(req: any, dto: CreatePromotionDto): Promise<{
         id: string;
         createdAt: Date;
-        title: string;
         description: string;
+        title: string;
         type: string;
         imageUrl: string | null;
         isVisible: boolean;
@@ -109,8 +133,8 @@ export declare class CompaniesController {
     getMyPromotions(req: any): Promise<{
         id: string;
         createdAt: Date;
-        title: string;
         description: string;
+        title: string;
         type: string;
         imageUrl: string | null;
         isVisible: boolean;
@@ -120,8 +144,8 @@ export declare class CompaniesController {
     updatePromotion(id: string, dto: any): Promise<{
         id: string;
         createdAt: Date;
-        title: string;
         description: string;
+        title: string;
         type: string;
         imageUrl: string | null;
         isVisible: boolean;
@@ -131,8 +155,8 @@ export declare class CompaniesController {
     deletePromotion(id: string): Promise<{
         id: string;
         createdAt: Date;
-        title: string;
         description: string;
+        title: string;
         type: string;
         imageUrl: string | null;
         isVisible: boolean;

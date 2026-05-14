@@ -11,9 +11,13 @@ export declare class AdminController {
         phone: string;
         companyName: string;
         countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
         licenseDocument: string | null;
         registrationDocument: string | null;
         status: string;
+        approvedAt: Date | null;
     }>;
     rejectCompany(companyId: string): Promise<{
         id: string;
@@ -24,9 +28,13 @@ export declare class AdminController {
         phone: string;
         companyName: string;
         countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
         licenseDocument: string | null;
         registrationDocument: string | null;
         status: string;
+        approvedAt: Date | null;
     }>;
     getPendingCompanies(): Promise<{
         id: string;
@@ -37,8 +45,29 @@ export declare class AdminController {
         phone: string;
         companyName: string;
         countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
         licenseDocument: string | null;
         registrationDocument: string | null;
         status: string;
+        approvedAt: Date | null;
+    }[]>;
+    getApprovedCompanies(): Promise<{
+        id: string;
+        email: string;
+        password: string;
+        role: string;
+        createdAt: Date;
+        phone: string;
+        companyName: string;
+        countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
+        licenseDocument: string | null;
+        registrationDocument: string | null;
+        status: string;
+        approvedAt: Date | null;
     }[]>;
 }

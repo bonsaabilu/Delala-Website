@@ -32,6 +32,9 @@ let AdminController = class AdminController {
     getPendingCompanies() {
         return this.adminService.getPendingCompanies();
     }
+    getApprovedCompanies() {
+        return this.adminService.getApprovedCompanies();
+    }
 };
 exports.AdminController = AdminController;
 __decorate([
@@ -54,6 +57,12 @@ __decorate([
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", void 0)
 ], AdminController.prototype, "getPendingCompanies", null);
+__decorate([
+    (0, common_1.Get)('approved-companies'),
+    __metadata("design:type", Function),
+    __metadata("design:paramtypes", []),
+    __metadata("design:returntype", void 0)
+], AdminController.prototype, "getApprovedCompanies", null);
 exports.AdminController = AdminController = __decorate([
     (0, common_1.Controller)('admin'),
     (0, common_1.UseGuards)(jwt_auth_guard_1.JwtAuthGuard, roles_guard_1.RolesGuard),

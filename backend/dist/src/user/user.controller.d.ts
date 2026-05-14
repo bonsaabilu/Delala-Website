@@ -13,6 +13,8 @@ export declare class UserController {
         fullName: string;
         phone: string;
         hasPassport: boolean;
+        isEmailVerified: boolean;
+        emailVerificationToken: string | null;
     }>;
     findAll(): Promise<{
         id: string;
@@ -23,6 +25,8 @@ export declare class UserController {
         fullName: string;
         phone: string;
         hasPassport: boolean;
+        isEmailVerified: boolean;
+        emailVerificationToken: string | null;
     }[]>;
     findOne(id: string): Promise<{
         id: string;
@@ -33,8 +37,10 @@ export declare class UserController {
         fullName: string;
         phone: string;
         hasPassport: boolean;
+        isEmailVerified: boolean;
+        emailVerificationToken: string | null;
     } | null>;
-    update(id: string, updateUserDto: UpdateUserDto): Promise<{
+    update(id: string, updateUserDto: UpdateUserDto, file?: Express.Multer.File): Promise<{
         id: string;
         email: string;
         password: string;
@@ -43,6 +49,8 @@ export declare class UserController {
         fullName: string;
         phone: string;
         hasPassport: boolean;
+        isEmailVerified: boolean;
+        emailVerificationToken: string | null;
     }>;
     remove(id: string): Promise<{
         id: string;
@@ -53,5 +61,7 @@ export declare class UserController {
         fullName: string;
         phone: string;
         hasPassport: boolean;
+        isEmailVerified: boolean;
+        emailVerificationToken: string | null;
     }>;
 }

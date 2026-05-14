@@ -13,9 +13,13 @@ export declare class CompaniesService {
         phone: string;
         companyName: string;
         countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
         licenseDocument: string | null;
         registrationDocument: string | null;
         status: string;
+        approvedAt: Date | null;
     }>;
     findAll(): Promise<{
         id: string;
@@ -26,9 +30,13 @@ export declare class CompaniesService {
         phone: string;
         companyName: string;
         countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
         licenseDocument: string | null;
         registrationDocument: string | null;
         status: string;
+        approvedAt: Date | null;
     }[]>;
     findOne(id: string): Promise<{
         id: string;
@@ -39,9 +47,13 @@ export declare class CompaniesService {
         phone: string;
         companyName: string;
         countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
         licenseDocument: string | null;
         registrationDocument: string | null;
         status: string;
+        approvedAt: Date | null;
     } | null>;
     update(id: string, updateCompanyDto: UpdateCompanyDto): Promise<{
         id: string;
@@ -52,9 +64,13 @@ export declare class CompaniesService {
         phone: string;
         companyName: string;
         countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
         licenseDocument: string | null;
         registrationDocument: string | null;
         status: string;
+        approvedAt: Date | null;
     }>;
     remove(id: string): Promise<{
         id: string;
@@ -65,15 +81,19 @@ export declare class CompaniesService {
         phone: string;
         companyName: string;
         countriesSupported: string[];
+        description: string | null;
+        logoUrl: string | null;
+        videoUrl: string | null;
         licenseDocument: string | null;
         registrationDocument: string | null;
         status: string;
+        approvedAt: Date | null;
     }>;
     createPromotion(companyId: string, dto: any): Promise<{
         id: string;
         createdAt: Date;
-        title: string;
         description: string;
+        title: string;
         type: string;
         imageUrl: string | null;
         isVisible: boolean;
@@ -83,8 +103,8 @@ export declare class CompaniesService {
     updatePromotion(id: string, dto: any): Promise<{
         id: string;
         createdAt: Date;
-        title: string;
         description: string;
+        title: string;
         type: string;
         imageUrl: string | null;
         isVisible: boolean;
@@ -94,8 +114,8 @@ export declare class CompaniesService {
     deletePromotion(id: string): Promise<{
         id: string;
         createdAt: Date;
-        title: string;
         description: string;
+        title: string;
         type: string;
         imageUrl: string | null;
         isVisible: boolean;
@@ -105,8 +125,8 @@ export declare class CompaniesService {
     getMyPromotions(companyId: string): Promise<{
         id: string;
         createdAt: Date;
-        title: string;
         description: string;
+        title: string;
         type: string;
         imageUrl: string | null;
         isVisible: boolean;
@@ -123,15 +143,19 @@ export declare class CompaniesService {
             phone: string;
             companyName: string;
             countriesSupported: string[];
+            description: string | null;
+            logoUrl: string | null;
+            videoUrl: string | null;
             licenseDocument: string | null;
             registrationDocument: string | null;
             status: string;
+            approvedAt: Date | null;
         };
     } & {
         id: string;
         createdAt: Date;
-        title: string;
         description: string;
+        title: string;
         type: string;
         imageUrl: string | null;
         isVisible: boolean;
