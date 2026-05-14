@@ -79,5 +79,10 @@ npx prisma db seed --preview-feature || node prisma/seed-admin.ts
 - `cd frontend && npm run dev` — run frontend locally
 - `cd backend && npm run build` — build backend
 - `cd frontend && npm run build` — build frontend for production
+ 
+## Deployment
+- Frontend: recommended to deploy to Vercel for seamless Next.js support.
+- Backend: can be deployed to Render, Heroku, or a VPS. Ensure `DATABASE_URL` and other env vars are set.
+- Use CI to run tests and build both apps before deploying.
 
 
