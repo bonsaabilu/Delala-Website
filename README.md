@@ -68,3 +68,10 @@ npx prisma db seed --preview-feature || node prisma/seed-admin.ts
 ```
 
 
+## Environment Variables
+- `DATABASE_URL` — PostgreSQL connection string for backend
+- `JWT_SECRET` — secret for signing JWTs
+- `NEXT_PUBLIC_API_URL` — frontend API base URL
+- `SUPABASE_URL` / `SUPABASE_KEY` — if using Supabase features
+
+
