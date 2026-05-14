@@ -74,4 +74,10 @@ npx prisma db seed --preview-feature || node prisma/seed-admin.ts
 - `NEXT_PUBLIC_API_URL` — frontend API base URL
 - `SUPABASE_URL` / `SUPABASE_KEY` — if using Supabase features
 
+## Useful Scripts
+- `cd backend && npm run start:dev` — run backend in dev mode
+- `cd frontend && npm run dev` — run frontend locally
+- `cd backend && npm run build` — build backend
+- `cd frontend && npm run build` — build frontend for production
+
 
