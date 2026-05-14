@@ -29,6 +29,18 @@ export class CreateCompanyDto {
     countriesSupported: string[];
 
     @IsOptional()
+    @IsString()
+    description?: string;
+
+    @IsOptional()
+    @IsString()
+    logoUrl?: string;
+
+    @IsOptional()
+    @IsString()
+    videoUrl?: string;
+
+    @IsOptional()
     licenseDocument?: any;
 
     @IsOptional()

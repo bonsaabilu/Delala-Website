@@ -21,9 +21,19 @@ export class AuthService {
   // User registration
   async registerUser(dto: CreateUserDto) {
     const hashed = await bcrypt.hash(dto.password, 10);
+    const token = this.generateRandomToken();
     try {
-      const user = await this.prisma.user.create({ data: { ...dto, password: hashed } });
-      return this.generateJwt(user.id, user.role);
+      const user = await this.prisma.user.create({
+        data: { ...dto, password: hashed, isEmailVerified: true },
+      });
+
+      // Email verification logic removed to bypass login wait
+
+      return {
+        access_token: this.generateJwt(user.id, user.role),
+        role: user.role,
+        user: { email: user.email, id: user.id }
+      };
     } catch (error: any) {
       if (error.code === 'P2002') {
         throw new Error('Email is already registered.');
@@ -97,6 +107,8 @@ export class AuthService {
     let account: any = await this.prisma.user.findUnique({ where: { email } });
     let role = 'USER';
 
+    // Email varification check removed here
+
     if (!account) {
       account = await this.prisma.company.findUnique({ where: { email } });
       if (account && account.status !== 'APPROVED') {
@@ -121,5 +133,34 @@ export class AuthService {
 
   private generateJwt(id: string, role: string) {
     return this.jwtService.sign({ sub: id, role });
+  }
+
+  private generateRandomToken(): string {
+    return require('crypto').randomBytes(32).toString('hex');
+  }
+
+  private async sendVerificationEmail(email: string, token: string) {
+    if (!process.env.RESEND_API_KEY) return;
+    const resend = new (require('resend')).Resend(process.env.RESEND_API_KEY);
+    try {
+      await resend.emails.send({
+        from: 'Fenet Delala <onboarding@resend.dev>',
+        to: email,
+        subject: 'Please verify your email',
+        text: `Click the link to verify your account: ${process.env.APP_URL}/verify-email?token=${token}`,
+      });
+    } catch (e) {
+      console.error('verification email failed', e);
+    }
+  }
+
+  async verifyEmail(token: string) {
+    const user = await this.prisma.user.findFirst({ where: { emailVerificationToken: token } });
+    if (!user) throw new Error('Invalid or expired token');
+    await this.prisma.user.update({
+      where: { id: user.id },
+      data: { isEmailVerified: true, emailVerificationToken: null },
+    });
+    return { message: 'Email verified' };
   }
 }

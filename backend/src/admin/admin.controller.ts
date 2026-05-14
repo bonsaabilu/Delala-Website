@@ -1,4 +1,4 @@
-import { Controller, Patch, Param, UseGuards, Get } from '@nestjs/common';
+import { Controller, Patch, Param, UseGuards, Get, Body } from '@nestjs/common';
 import { AdminService } from './admin.service';
 import { JwtAuthGuard } from '../auth/guards/jwt-auth.guard';
 import { RolesGuard } from '../auth/guards/roles.guard';
@@ -23,5 +23,28 @@ export class AdminController {
   @Get('pending-companies')
   getPendingCompanies() {
     return this.adminService.getPendingCompanies();
+  }
+
+  @Get('approved-companies')
+  getApprovedCompanies() {
+    return this.adminService.getApprovedCompanies();
+  }
+
+  @Get('applications')
+  getAllApplications() {
+    return this.adminService.getAllApplications();
+  }
+
+  @Get('applications/:type')
+  getApplicationsByType(@Param('type') type: string) {
+    return this.adminService.getApplicationsByType(type);
+  }
+
+  @Patch('applications/:id/status')
+  updateApplicationStatus(
+    @Param('id') id: string,
+    @Body('status') status: string,
+  ) {
+    return this.adminService.updateApplicationStatus(id, status);
   }
 }
