@@ -46,7 +46,7 @@ const Testimonials = () => {
             id: 1,
             name: "Hanna Tesfaye",
             role: "MSc Student, University of Toronto",
-            quote: "GlobalGate (verified by Fen Delala) changed my life. They handled my entire graduate application and study visa in record time. I'm now pursuing my dream in Canada!",
+            quote: "GlobalGate (verified by Bonsa Delala) changed my life. They handled my entire graduate application and study visa in record time. I'm now pursuing my dream in Canada!",
             location: "Canada",
             avatar: "/images/study_abroad.png"
         },
@@ -54,7 +54,7 @@ const Testimonials = () => {
             id: 2,
             name: "Yonas Abebe",
             role: "Software Engineer, Berlin",
-            quote: "I was skeptical about overseas work agencies because of scams. But seeing NexEthio verified on Fen Delala gave me peace of mind. Now I'm working at a top tech firm in Germany.",
+            quote: "I was skeptical about overseas work agencies because of scams. But seeing NexEthio verified on Bonsa Delala gave me peace of mind. Now I'm working at a top tech firm in Germany.",
             location: "Germany",
             avatar: "/images/work_abroad.png"
         },
@@ -62,7 +62,7 @@ const Testimonials = () => {
             id: 3,
             name: "Selamawit Girma",
             role: "Nursing Professional, Dubai",
-            quote: "The transparency Fen Delala provides is exactly what Ethiopia needs. No hidden fees, just professional guidance. I'm so grateful for their service and the amazing agency they matched me with.",
+            quote: "The transparency Bonsa Delala provides is exactly what Ethiopia needs. No hidden fees, just professional guidance. I'm so grateful for their service and the amazing agency they matched me with.",
             location: "UAE",
             avatar: "/images/visa_services.png"
         },

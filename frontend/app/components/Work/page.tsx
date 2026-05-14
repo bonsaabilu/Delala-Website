@@ -4,6 +4,8 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./Work.module.css";
+import ApplicationForm from '../ApplicationForm';
+import { apiUrl } from "../../../lib/api";
 
 const WorkPromotionPage = () => {
     const [promotions, setPromotions] = useState<any[]>([]);
@@ -11,7 +13,7 @@ const WorkPromotionPage = () => {
     useEffect(() => {
         const fetchPromos = async () => {
             try {
-                const res = await fetch('http://localhost:5000/companies/public/promotions/WORK');
+                const res = await fetch(apiUrl('/companies/public/promotions/WORK'));
                 const data = await res.json();
                 if (Array.isArray(data)) setPromotions(data);
             } catch (err) { }
@@ -102,7 +104,7 @@ const WorkPromotionPage = () => {
                                     </div>
                                 </div>
 
-                                <button className={styles.viewProfileBtn}>Contact Agency</button>
+                                <Link href={`/companies/${promo.company.id}`} className={styles.viewProfileBtn}>Contact Agency</Link>
                             </div>
                         </div>
                     ))}
@@ -118,7 +120,7 @@ const WorkPromotionPage = () => {
                             Your Safety is Our <span style={{ color: '#0ea5e9' }}>Priority</span>.
                         </h2>
                         <p style={{ fontSize: '1.2rem', color: '#64748b', lineHeight: '1.6', marginBottom: '3rem' }}>
-                            In an industry often marred by unauthorized agents, Fen Delala stands as a beacon of trust. Every consultant on our platform passes through a 5-step verification protocol.
+                            In an industry often marred by unauthorized agents, Bonsa Delala stands as a beacon of trust. Every consultant on our platform passes through a 5-step verification protocol.
                         </p>
 
                         <div className={styles.featureList}>
@@ -169,40 +171,7 @@ const WorkPromotionPage = () => {
                     </div>
 
                     <div className={styles.formWrapper}>
-                        <form className={styles.formGrid} onSubmit={(e) => e.preventDefault()}>
-                            <div className={styles.inputField}>
-                                <label>Full Name</label>
-                                <input type="text" placeholder="Your Name" />
-                            </div>
-                            <div className={styles.inputField}>
-                                <label>Current Industry</label>
-                                <select>
-                                    <option>Healthcare</option>
-                                    <option>Engineering</option>
-                                    <option>Hospitality</option>
-                                    <option>Construction</option>
-                                    <option>Other</option>
-                                </select>
-                            </div>
-                            <div className={styles.inputField}>
-                                <label>Target Region</label>
-                                <select>
-                                    <option>Middle East</option>
-                                    <option>Europe</option>
-                                    <option>North America</option>
-                                    <option>Asia Pacific</option>
-                                </select>
-                            </div>
-                            <div className={styles.inputField}>
-                                <label>Phone Number</label>
-                                <input type="tel" placeholder="+251 ..." />
-                            </div>
-                            <div className={`${styles.inputField} ${styles.fullSpan}`}>
-                                <label>Your Inquiry</label>
-                                <textarea rows={3} placeholder="Tell us about your background..."></textarea>
-                            </div>
-                            <button type="submit" className={styles.submitBtn}>Match with Expert</button>
-                        </form>
+                        <ApplicationForm type="WORK" />
                     </div>
                 </div>
             </section>

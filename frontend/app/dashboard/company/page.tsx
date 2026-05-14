@@ -1,9 +1,104 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styles from "../Dashboard.module.css";
+import { apiUrl } from "../../../lib/api";
 
 const CompanyDashboard = () => {
+    const [applications, setApplications] = useState<any[]>([]);
+    const [subscription, setSubscription] = useState<any>(null);
+    const [loadingSubs, setLoadingSubs] = useState(false);
+    const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
+    const [messages, setMessages] = useState<any[]>([]);
+    const [newMessage, setNewMessage] = useState("");
+
+    const fetchApps = async () => {
+        const token = localStorage.getItem('access_token');
+        try {
+            const res = await fetch(apiUrl('/applications/company'), {
+                headers: { Authorization: `Bearer ${token}` },
+            });
+            const data = await res.json();
+            if (Array.isArray(data)) setApplications(data);
+        } catch (e) {
+            console.error('failed to load apps', e);
+        }
+    };
+
+    useEffect(() => { fetchApps(); fetchSubscription(); }, []);
+
+    const fetchMessages = async (applicationId: string) => {
+        const token = localStorage.getItem('access_token');
+        try {
+            const res = await fetch(apiUrl(`/messages/application/${applicationId}`), {
+                headers: token ? { Authorization: `Bearer ${token}` } : {},
+            });
+            const data = await res.json();
+            if (Array.isArray(data)) setMessages(data);
+        } catch (e) { console.error(e); }
+    };
+
+    const handleSelectApplication = (id: string) => {
+        setSelectedAppId(id);
+        fetchMessages(id);
+    };
+
+    const handleSendMessage = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!selectedAppId || !newMessage.trim()) return;
+        const token = localStorage.getItem('access_token');
+        try {
+            const res = await fetch(apiUrl('/messages'), {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+                },
+                body: JSON.stringify({ applicationId: selectedAppId, content: newMessage }),
+            });
+            if (res.ok) {
+                setNewMessage("");
+                fetchMessages(selectedAppId);
+            }
+        } catch (e) { console.error(e); }
+    };
+
+    const fetchSubscription = async () => {
+        const token = localStorage.getItem('access_token');
+        try {
+            const res = await fetch(apiUrl('/subscriptions/active'), {
+                headers: { Authorization: `Bearer ${token}` },
+            });
+            const data = await res.json();
+            if (Array.isArray(data) && data.length > 0) setSubscription(data[0]);
+        } catch (e) { console.error(e); }
+    };
+
+    const startSubscription = async () => {
+        setLoadingSubs(true);
+        const token = localStorage.getItem('access_token');
+        const res = await fetch(apiUrl('/payments/subscription'), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            body: JSON.stringify({ amount: 1000 }), // fixed price or dynamic
+        });
+        const data = await res.json();
+        if (data.chapaUrl) {
+            window.location.href = data.chapaUrl;
+        }
+        setLoadingSubs(false);
+    };
+
+    const updateStatus = async (id: string, status: string) => {
+        const token = localStorage.getItem('access_token');
+        await fetch(apiUrl(`/applications/${id}/status`), {
+            method: 'PATCH',
+            headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+            body: JSON.stringify({ status }),
+        });
+        fetchApps();
+    };
+
     return (
         <div className={styles.dashboardContent}>
             {/* Header Section */}
@@ -22,6 +117,18 @@ const CompanyDashboard = () => {
 
             {/* Agency specific Stats */}
             <div className={styles.statsGrid}>
+                <div className={styles.statCard}>
+                    <div className={styles.statHeader}>
+                        <span className={styles.statTitle}>Subscription</span>
+                    </div>
+                    {subscription ? (
+                        <div className={styles.statValue}>Active until {new Date(subscription.endDate).toLocaleDateString()}</div>
+                    ) : (
+                        <button className={styles.primaryActionBtn} onClick={startSubscription} disabled={loadingSubs} style={{ fontSize: '0.9rem' }}>
+                            {loadingSubs ? 'Processing...' : 'Start Subscription'}
+                        </button>
+                    )}
+                </div>
                 <div className={styles.statCard}>
                     <div className={styles.statHeader}>
                         <div className={styles.statIcon} style={{ background: '#fef2f2', color: '#ef4444' }}>
@@ -67,65 +174,108 @@ const CompanyDashboard = () => {
                         </div>
                     </div>
                     <div className={styles.candidateList}>
-                        <div className={styles.candidateItem}>
-                            <div className={styles.avatarMini}>AB</div>
-                            <div className={styles.candInfo}>
-                                <h4>Abebe Bikila</h4>
-                                <p>Applied for: Master's in IT • 2 hours ago</p>
+                        {applications.length === 0 && <p style={{ padding: '2rem', textAlign: 'center' }}>No applications yet.</p>}
+                        {applications.map((app) => (
+                            <div
+                                key={app.id}
+                                className={styles.candidateItem}
+                                onClick={() => handleSelectApplication(app.id)}
+                                style={{ cursor: 'pointer', background: selectedAppId === app.id ? '#ecfeff' : 'white' }}
+                            >
+                                <div className={styles.avatarMini}>{app.fullName ? app.fullName.split(' ').map(n=>n[0]).join('') : '??'}</div>
+                                <div className={styles.candInfo}>
+                                    <h4>{app.fullName}</h4>
+                                    <p>Applied for: {app.type === 'STUDY' ? 'Study' : 'Work'} • {new Date(app.createdAt).toLocaleString()}</p>
+                                </div>
+                                <div className={styles.actionGroup}>
+                                    <button className={styles.approveBtn} onClick={() => updateStatus(app.id, 'ACCEPTED')}>Accept</button>
+                                    <button className={styles.rejectBtn} onClick={() => updateStatus(app.id, 'REJECTED')}>Reject</button>
+                                    <button className={styles.primaryActionBtn} style={{ fontSize: '0.75rem' }} onClick={async () => {
+                                        const when = prompt('Enter appointment datetime (ISO format)');
+                                        if (when) {
+                                            const token = localStorage.getItem('access_token');
+                                            await fetch(apiUrl('/appointments'), {
+                                                method: 'POST',
+                                                headers: { 'Content-Type': 'application/json', Authorization: `Bearer ${token}` },
+                                                body: JSON.stringify({ applicationId: app.id, scheduledAt: when }),
+                                            });
+                                            alert('Appointment scheduled');
+                                        }
+                                    }}>Schedule</button>
+                                </div>
                             </div>
-                            <div className={styles.actionGroup}>
-                                <button className={styles.approveBtn}>Accept</button>
-                                <button className={styles.rejectBtn}>Reject</button>
-                            </div>
-                        </div>
-                        <div className={styles.candidateItem}>
-                            <div className={styles.avatarMini}>TK</div>
-                            <div className={styles.candInfo}>
-                                <h4>Tigist Ketema</h4>
-                                <p>Applied for: Nursing Program • 5 hours ago</p>
-                            </div>
-                            <div className={styles.actionGroup}>
-                                <button className={styles.approveBtn}>Accept</button>
-                                <button className={styles.rejectBtn}>Reject</button>
-                            </div>
-                        </div>
-                        <div className={styles.candidateItem}>
-                            <div className={styles.avatarMini}>MA</div>
-                            <div className={styles.candInfo}>
-                                <h4>Mulu Alamirew</h4>
-                                <p>Applied for: Software Job • 1 day ago</p>
-                            </div>
-                            <div className={styles.actionGroup}>
-                                <button className={styles.approveBtn}>Accept</button>
-                                <button className={styles.rejectBtn}>Reject</button>
-                            </div>
-                        </div>
+                        ))}
                     </div>
                 </div>
 
-                {/* Agency Management Panel */}
+                {/* Messaging Panel */}
                 <div className={styles.panel}>
                     <div className={styles.panelHeader}>
-                        <h2>Agency Insights</h2>
+                        <h2>Chat with Candidate</h2>
                     </div>
-                    <div className={styles.insightBox}>
-                        <div className={styles.insightItem}>
-                            <div className={styles.insightCircle} style={{ borderColor: '#10b981' }}>
-                                <span>88%</span>
+                    {selectedAppId ? (
+                        <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                            <div style={{ flex: 1, overflowY: 'auto', paddingRight: '0.5rem', marginBottom: '1rem' }}>
+                                {messages.length === 0 && (
+                                    <p style={{ padding: '1rem', fontSize: '0.9rem', color: '#64748b' }}>
+                                        No messages yet. Start the conversation with this candidate.
+                                    </p>
+                                )}
+                                {messages.map((m) => (
+                                    <div
+                                        key={m.id}
+                                        style={{
+                                            marginBottom: '0.75rem',
+                                            display: 'flex',
+                                            justifyContent: m.senderRole === 'COMPANY' ? 'flex-end' : 'flex-start',
+                                        }}
+                                    >
+                                        <div
+                                            style={{
+                                                maxWidth: '70%',
+                                                padding: '0.6rem 0.9rem',
+                                                borderRadius: '16px',
+                                                background: m.senderRole === 'COMPANY' ? '#0f172a' : '#e2e8f0',
+                                                color: m.senderRole === 'COMPANY' ? 'white' : '#0f172a',
+                                                fontSize: '0.85rem',
+                                            }}
+                                        >
+                                            <p style={{ margin: 0 }}>{m.content}</p>
+                                            <small style={{ display: 'block', marginTop: '0.25rem', opacity: 0.7 }}>
+                                                {new Date(m.createdAt).toLocaleString()}
+                                            </small>
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
-                            <p>Success Rate</p>
+                            <form onSubmit={handleSendMessage} style={{ display: 'flex', gap: '0.5rem' }}>
+                                <input
+                                    type="text"
+                                    placeholder="Write a message to this candidate..."
+                                    value={newMessage}
+                                    onChange={(e) => setNewMessage(e.target.value)}
+                                    style={{
+                                        flex: 1,
+                                        borderRadius: '999px',
+                                        border: '1px solid #e2e8f0',
+                                        padding: '0.6rem 1rem',
+                                        fontSize: '0.9rem',
+                                    }}
+                                />
+                                <button
+                                    type="submit"
+                                    className={styles.primaryActionBtn}
+                                    style={{ borderRadius: '999px' }}
+                                >
+                                    Send
+                                </button>
+                            </form>
                         </div>
-                        <hr className={styles.panelDivider} />
-                        <div style={{ width: '100%' }}>
-                            <h4 style={{ fontSize: '0.85rem', marginBottom: '1rem', color: '#64748b' }}>Quick Tips</h4>
-                            <ul className={styles.tipsList}>
-                                <li>Respond to candidates within 24h</li>
-                                <li>Update your license documents</li>
-                                <li>Verify your supported countries</li>
-                            </ul>
-                        </div>
-                        <button className={styles.secondaryActionBtn}>Agency Settings</button>
-                    </div>
+                    ) : (
+                        <p style={{ padding: '1.5rem', fontSize: '0.9rem', color: '#64748b' }}>
+                            Select an application from the left to view and send messages.
+                        </p>
+                    )}
                 </div>
             </div>
         </div>

@@ -34,7 +34,7 @@ const Hero = () => {
                         Connecting You to <span>Verified</span> Ethiopian Experts
                     </h1>
                     <p className={styles.heroDescription}>
-                        Fenet Delala streamlines your international journey by linking you directly with the most trusted, multi-sector consultancy firms in Ethiopia.
+                        Bonsa Delala streamlines your international journey by linking you directly with the most trusted, multi-sector consultancy firms in Ethiopia.
                     </p>
                     <button className={styles.ctaBtn}>Start Your Journey</button>
                 </div>
@@ -59,8 +59,8 @@ const Hero = () => {
                         <div className={styles.hubDecor} />
                         <div className={styles.hubCircle}>
                             <Image
-                                src="/images/hero_main.png"
-                                alt="Fenet Hub"
+                                src="/images/hero.png"
+                                alt="Boonsa Hub"
                                 width={500}
                                 height={500}
                                 priority

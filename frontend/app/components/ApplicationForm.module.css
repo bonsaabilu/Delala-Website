@@ -1,0 +1,458 @@
+/* ApplicationForm.module.css — Premium Design */
+
+/* ── Wrapper ────────────────────────────────── */
+.formWrapper {
+    flex: 1.2;
+    padding: 3.5rem;
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: 500px;
+}
+
+/* ── Skeleton loader ────────────────────────── */
+.skeleton {
+    height: 400px;
+    border-radius: 16px;
+    background: linear-gradient(90deg, #f1f5f9 25%, #e2e8f0 50%, #f1f5f9 75%);
+    background-size: 400% 100%;
+    animation: shimmer 1.5s infinite;
+}
+
+@keyframes shimmer {
+    0%   { background-position: 100% 0; }
+    100% { background-position: -100% 0; }
+}
+
+/* ── Auth prompt ────────────────────────────── */
+.authPrompt {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 1rem;
+    gap: 1rem;
+}
+
+.authIcon {
+    width: 72px;
+    height: 72px;
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    margin-bottom: 0.5rem;
+    box-shadow: 0 12px 30px rgba(13, 148, 136, 0.3);
+}
+
+.authTitle {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: #0f172a;
+    margin: 0;
+}
+
+.authDesc {
+    font-size: 1rem;
+    color: #64748b;
+    line-height: 1.6;
+    max-width: 320px;
+    margin: 0;
+}
+
+.authActions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 0.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.signInBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: white;
+    padding: 0.9rem 2rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 6px 20px rgba(13, 148, 136, 0.3);
+}
+
+.signInBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(13, 148, 136, 0.4);
+}
+
+.registerBtn {
+    display: inline-flex;
+    align-items: center;
+    background: #f8fafc;
+    color: #0f172a;
+    padding: 0.9rem 2rem;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border: 1.5px solid #e2e8f0;
+    transition: all 0.3s ease;
+}
+
+.registerBtn:hover {
+    background: #f1f5f9;
+    border-color: #0d9488;
+    color: #0d9488;
+}
+
+/* ── Success card ───────────────────────────── */
+.successCard {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 2rem 1rem;
+    gap: 1.25rem;
+    animation: fadeIn 0.5s ease forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.successCircle {
+    width: 84px;
+    height: 84px;
+    background: linear-gradient(135deg, #0d9488, #059669);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 16px 40px rgba(13, 148, 136, 0.35);
+    animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+}
+
+@keyframes popIn {
+    0%   { transform: scale(0); opacity: 0; }
+    60%  { transform: scale(1.15); }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.successTitle {
+    font-size: 1.75rem;
+    font-weight: 900;
+    color: #0f172a;
+    margin: 0;
+}
+
+.successDesc {
+    font-size: 1rem;
+    color: #64748b;
+    line-height: 1.6;
+    max-width: 360px;
+    margin: 0;
+}
+
+.successMeta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    background: #f0fdf4;
+    padding: 1.25rem 2rem;
+    border-radius: 14px;
+    border: 1px solid #bbf7d0;
+    width: 100%;
+    max-width: 380px;
+}
+
+.metaItem {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #059669;
+}
+
+.newAppBtn {
+    background: transparent;
+    border: 1.5px solid #0d9488;
+    color: #0d9488;
+    padding: 0.8rem 1.8rem;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-size: 0.9rem;
+}
+
+.newAppBtn:hover {
+    background: #0d9488;
+    color: white;
+}
+
+/* ── Form header ────────────────────────────── */
+.formHeader {
+    margin-bottom: 2rem;
+}
+
+.formBadge {
+    display: inline-block;
+    background: rgba(13, 148, 136, 0.08);
+    color: #0d9488;
+    border: 1px solid rgba(13, 148, 136, 0.2);
+    padding: 0.35rem 0.9rem;
+    border-radius: 100px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    letter-spacing: 0.02em;
+}
+
+.formTitle {
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: #0f172a;
+    margin: 0 0 0.35rem;
+}
+
+.formSubtitle {
+    font-size: 0.9rem;
+    color: #94a3b8;
+    margin: 0;
+}
+
+/* ── Error banner ───────────────────────────── */
+.errorBanner {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #dc2626;
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    font-size: 0.9rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    animation: slideDown 0.3s ease;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-8px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ── Form grid ──────────────────────────────── */
+.form {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+}
+
+.formGrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+    margin-bottom: 1.5rem;
+}
+
+.inputGroup {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.fullWidth {
+    grid-column: span 2;
+}
+
+/* ── Labels ─────────────────────────────────── */
+.label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.82rem;
+    font-weight: 700;
+    color: #475569;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+}
+
+/* ── Inputs ─────────────────────────────────── */
+.input {
+    padding: 0.9rem 1.1rem;
+    border: 1.5px solid #e2e8f0;
+    border-radius: 12px;
+    background: #f8fafc;
+    font-size: 0.95rem;
+    color: #0f172a;
+    transition: all 0.25s ease;
+    outline: none;
+    width: 100%;
+    box-sizing: border-box;
+    font-family: inherit;
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.input:focus {
+    border-color: #0d9488;
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(13, 148, 136, 0.1);
+}
+
+.input:hover:not(:focus) {
+    border-color: #94a3b8;
+}
+
+.input::placeholder {
+    color: #b0bec5;
+}
+
+/* ── Checkbox ───────────────────────────────── */
+.checkboxLabel {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    cursor: pointer;
+    padding: 0.25rem 0;
+}
+
+.checkbox {
+    width: 22px;
+    height: 22px;
+    min-width: 22px;
+    border: 2px solid #cbd5e1;
+    border-radius: 6px;
+    background: #f8fafc;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 1px;
+}
+
+.checkboxChecked {
+    background: #0d9488;
+    border-color: #0d9488;
+    box-shadow: 0 4px 10px rgba(13, 148, 136, 0.3);
+}
+
+.checkboxText {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #374151;
+    line-height: 1.5;
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+}
+
+.checkboxHint {
+    font-size: 0.78rem;
+    font-weight: 500;
+    color: #94a3b8;
+}
+
+/* ── Submit button ──────────────────────────── */
+.submitBtn {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    background: linear-gradient(135deg, #0d9488, #0f766e);
+    color: white;
+    padding: 1.1rem;
+    border: none;
+    border-radius: 14px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 24px rgba(13, 148, 136, 0.35);
+    position: relative;
+    overflow: hidden;
+}
+
+.submitBtn::before {
+    content: '';
+    position: absolute;
+    top: 0; left: -100%;
+    width: 100%; height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.12), transparent);
+    transition: left 0.5s ease;
+}
+
+.submitBtn:hover::before {
+    left: 100%;
+}
+
+.submitBtn:hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(13, 148, 136, 0.45);
+}
+
+.submitBtn:disabled {
+    opacity: 0.75;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ── Spinner ────────────────────────────────── */
+.spinner {
+    width: 18px;
+    height: 18px;
+    border: 2.5px solid rgba(255, 255, 255, 0.4);
+    border-top-color: white;
+    border-radius: 50%;
+    animation: spin 0.7s linear infinite;
+    display: inline-block;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* ── Disclaimer ─────────────────────────────── */
+.disclaimer {
+    text-align: center;
+    font-size: 0.78rem;
+    color: #94a3b8;
+    margin-top: 1rem;
+    margin-bottom: 0;
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 640px) {
+    .formWrapper {
+        padding: 2rem 1.5rem;
+    }
+
+    .formGrid {
+        grid-template-columns: 1fr;
+    }
+
+    .fullWidth {
+        grid-column: span 1;
+    }
+
+    .authActions {
+        flex-direction: column;
+    }
+
+    .signInBtn,
+    .registerBtn {
+        width: 100%;
+        justify-content: center;
+    }
+}

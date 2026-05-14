@@ -43,8 +43,8 @@ const Navbar = () => {
                     <Link href="/" className={styles.logo}>
                         <div className={styles.logoImage}>
                             <Image
-                                src="/images/logo.png"
-                                alt="Fen Delala Logo"
+                                src="/images/Logo.png"
+                                alt="Bonsa Delala Logo"
                                 width={120}
                                 height={40}
                                 priority
@@ -78,6 +78,12 @@ const Navbar = () => {
                             className={pathname === "/about" ? styles.active : ""}
                         >
                             About Us
+                        </Link>
+                        <Link
+                            href="/contact"
+                            className={pathname === "/contact" ? styles.active : ""}
+                        >
+                            Contact Us
                         </Link>
                         {isLoggedIn && (
                             <Link
@@ -154,7 +160,7 @@ const Navbar = () => {
             <div className={`${styles.mobileMenuOverlay} ${isMobileMenuOpen ? styles.active : ""}`} onClick={toggleMobileMenu}>
                 <div className={styles.mobileSidebar} onClick={(e) => e.stopPropagation()}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '2rem' }}>
-                        <Image src="/images/logo.png" alt="Fen Delala" width={100} height={35} />
+                        <Image src="/images/logo.png" alt="Bonsa Delala" width={100} height={35} />
                         <button onClick={toggleMobileMenu} style={{ background: 'none', border: 'none', cursor: 'pointer' }}>
                             <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
                         </button>
@@ -187,6 +193,13 @@ const Navbar = () => {
                         onClick={toggleMobileMenu}
                     >
                         About Us
+                    </Link>
+                    <Link
+                        href="/contact"
+                        className={`${styles.mobileLink} ${pathname === "/contact" ? styles.active : ""}`}
+                        onClick={toggleMobileMenu}
+                    >
+                        Contact
                     </Link>
                     {isLoggedIn && (
                         <Link

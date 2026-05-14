@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import styles from "./SignIn.module.css";
+import { apiUrl } from "../../../lib/api";
 
 const SignIn = () => {
     const [email, setEmail] = useState("");
@@ -19,7 +20,7 @@ const SignIn = () => {
         setError(null);
 
         try {
-            const res = await fetch('http://localhost:5000/auth/login', {
+            const res = await fetch(apiUrl('/auth/login'), {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ email, password }),
@@ -61,7 +62,7 @@ const SignIn = () => {
                         <Link href="/">
                             <Image
                                 src="/images/logo.png"
-                                alt="Fen Delala"
+                                alt="Bonsa Delala"
                                 width={120}
                                 height={35}
                                 style={{ filter: 'brightness(0) invert(1)' }} /* White Logo version */

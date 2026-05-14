@@ -12,8 +12,8 @@ const Footer = () => {
                 {/* 1. Brand Column */}
                 <div className={styles.brandCol}>
                     <Image
-                        src="/images/logo.png"
-                        alt="Fen Delala Logo"
+                        src="/images/Logo.png"
+                        alt="bonsa Delala Logo"
                         width={150}
                         height={50}
                         className={styles.footerLogo}
@@ -80,7 +80,7 @@ const Footer = () => {
                             </div>
                             <span className={styles.contactText}>
                                 <b>Email</b>
-                                info@fendelala.com
+                                info@bonsadelala.com
                             </span>
                         </div>
                         <div className={styles.contactItem}>

@@ -4,6 +4,8 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import styles from "./Study.module.css";
+import ApplicationForm from '../ApplicationForm';
+import { apiUrl } from "../../../lib/api";
 
 const StudyPromotionPage = () => {
     const [promotions, setPromotions] = useState<any[]>([]);
@@ -11,7 +13,7 @@ const StudyPromotionPage = () => {
     useEffect(() => {
         const fetchPromos = async () => {
             try {
-                const res = await fetch('http://localhost:5000/companies/public/promotions/STUDY');
+                const res = await fetch(apiUrl('/companies/public/promotions/STUDY'));
                 const data = await res.json();
                 if (Array.isArray(data)) setPromotions(data);
             } catch (err) { }
@@ -39,7 +41,7 @@ const StudyPromotionPage = () => {
                                 </div>
                                 <h4 style={{ fontSize: '1.1rem', fontWeight: 700, margin: '1rem 0' }}>{promo.title}</h4>
                                 <p style={{ fontSize: '0.9rem', color: '#64748b', lineHeight: 1.6, marginBottom: '1.5rem' }}>{promo.description}</p>
-                                <a href="#apply" style={{ display: 'block', textAlign: 'center', background: '#0f172a', color: 'white', padding: '0.8rem', borderRadius: '12px', fontWeight: 700, textDecoration: 'none' }}>Contact Agency</a>
+                                <Link href={`/companies/${promo.company.id}`} style={{ display: 'block', textAlign: 'center', background: '#0f172a', color: 'white', padding: '0.8rem', borderRadius: '12px', fontWeight: 700, textDecoration: 'none' }}>Contact Agency</Link>
                             </div>
                         ))}
                     </div>
@@ -136,7 +138,7 @@ const StudyPromotionPage = () => {
                 </div>
                 <div className={styles.galleryGrid}>
                     <div className={`${styles.galleryItem} ${styles.galleryItem1}`}>
-                        <Image src="/images/hero_main.png" alt="Destination 1" fill style={{ objectFit: 'cover' }} />
+                        <Image src="/images/hero.png" alt="Destination 1" fill style={{ objectFit: 'cover' }} />
                         <div style={{ position: 'absolute', bottom: '2rem', left: '2rem', zIndex: 5 }}>
                             <h3 style={{ fontSize: '2rem', fontWeight: 900 }}>USA & Canada</h3>
                         </div>
@@ -190,42 +192,7 @@ const StudyPromotionPage = () => {
                         </div>
                     </div>
 
-                    <form className={styles.contactForm} onSubmit={(e) => e.preventDefault()}>
-                        <div className={styles.formGrid}>
-                            <div className={styles.inputGroup}>
-                                <label>Full Name</label>
-                                <input type="text" placeholder="Abebe Balcha" />
-                            </div>
-                            <div className={styles.inputGroup}>
-                                <label>Preferred Destination</label>
-                                <select>
-                                    <option>Select Country</option>
-                                    <option>Canada</option>
-                                    <option>USA</option>
-                                    <option>United Kingdom</option>
-                                    <option>Australia</option>
-                                    <option>Germany</option>
-                                </select>
-                            </div>
-                            <div className={styles.inputGroup}>
-                                <label>Phone Number</label>
-                                <input type="tel" placeholder="+251 ..." />
-                            </div>
-                            <div className={styles.inputGroup}>
-                                <label>Education Level</label>
-                                <select>
-                                    <option>Bachelors</option>
-                                    <option>Masters / PhD</option>
-                                    <option>Diploma</option>
-                                </select>
-                            </div>
-                            <div className={`${styles.inputGroup} ${styles.fullWidth}`}>
-                                <label>How can we help you?</label>
-                                <textarea rows={4} placeholder="Tell us about your study goals..."></textarea>
-                            </div>
-                            <button type="submit" className={styles.submitBtn}>Submit Free Inquiry</button>
-                        </div>
-                    </form>
+                    <ApplicationForm type="STUDY" />
                 </div>
             </section>
         </main>

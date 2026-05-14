@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import styles from "./Register.module.css";
+import { apiUrl } from "../../../lib/api";
 
 const Register = () => {
     const [userType, setUserType] = useState<"candidate" | "company">("candidate");
@@ -36,7 +37,7 @@ const Register = () => {
                     hasPassport: formData.get('hasPassport') === 'on',
                 };
 
-                const res = await fetch('http://localhost:5000/auth/register/user', {
+                const res = await fetch(apiUrl('/auth/register/user'), {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
                     body: JSON.stringify(payload),
@@ -45,6 +46,20 @@ const Register = () => {
                 if (!res.ok) {
                     const errorData = await res.json();
                     throw new Error(errorData.message?.[0] || errorData.message || 'Registration failed');
+                }
+
+                // Auto-login logic for Candidate
+                const data = await res.json();
+                if (data.access_token) {
+                    localStorage.setItem("access_token", data.access_token);
+                    localStorage.setItem("user_role", data.role);
+                    localStorage.setItem("user_id", data.user.id);
+
+                    setSuccess(true);
+                    setTimeout(() => {
+                        router.push('/dashboard/user');
+                    }, 1000);
+                    return; // Prevent standard company flow Below
                 }
             } else {
                 if (!licenseFile || licenseFile.size === 0) {
@@ -56,6 +71,12 @@ const Register = () => {
                 submitFormData.append('email', formData.get('email') as string);
                 submitFormData.append('phone', formData.get('phone') as string);
                 submitFormData.append('password', formData.get('password') as string);
+                const description = formData.get('description') as string;
+                if (description) submitFormData.append('description', description);
+                const logoUrl = formData.get('logoUrl') as string;
+                if (logoUrl) submitFormData.append('logoUrl', logoUrl);
+                const videoUrl = formData.get('videoUrl') as string;
+                if (videoUrl) submitFormData.append('videoUrl', videoUrl);
 
                 const countriesRaw = formData.get('countriesSupported') as string;
                 if (countriesRaw) {
@@ -69,7 +90,7 @@ const Register = () => {
                     submitFormData.append('registrationDocument', regFile);
                 }
 
-                const res = await fetch('http://localhost:5000/auth/register/company', {
+                const res = await fetch(apiUrl('/auth/register/company'), {
                     method: 'POST',
                     body: submitFormData,
                 });
@@ -80,6 +101,7 @@ const Register = () => {
                 }
             }
 
+            // Redirect Companies to Sign In as they need Admin approval
             setSuccess(true);
             setTimeout(() => {
                 router.push('/signin');
@@ -141,7 +163,7 @@ const Register = () => {
                     {/* Registration Form */}
                     <form className={styles.inputGrid} onSubmit={handleSubmit}>
                         {error && <div style={{ color: '#ef4444', backgroundColor: '#fef2f2', padding: '0.75rem', borderRadius: '0.5rem', fontSize: '0.875rem', gridColumn: '1 / -1' }}>{error}</div>}
-                        {success && <div style={{ color: '#10b981', backgroundColor: '#ecfdf5', padding: '0.75rem', borderRadius: '0.5rem', fontSize: '0.875rem', gridColumn: '1 / -1' }}>Registration successful! Redirecting...</div>}
+                        {success && <div style={{ color: '#10b981', backgroundColor: '#ecfdf5', padding: '0.75rem', borderRadius: '0.5rem', fontSize: '0.875rem', gridColumn: '1 / -1' }}>{userType === 'candidate' ? 'Registration successful! Taking you to your dashboard...' : 'Registration successful! Pending admin approval. Redirecting to sign-in...'}</div>}
                         {userType === 'candidate' && (
                             <div className={styles.inputGroup}>
                                 <label htmlFor="fullName">Full Name</label>
@@ -185,6 +207,18 @@ const Register = () => {
                                 <div className={styles.inputGroup}>
                                     <label htmlFor="countriesSupported">Countries Supported (comma separated)</label>
                                     <input type="text" id="countriesSupported" name="countriesSupported" placeholder="USA, Canada, UK" required />
+                                </div>
+                                <div className={styles.inputGroup}>
+                                    <label htmlFor="description">Company Description</label>
+                                    <textarea id="description" name="description" placeholder="Brief profile of your consultancy"></textarea>
+                                </div>
+                                <div className={styles.inputGroup}>
+                                    <label htmlFor="logoUrl">Logo URL (optional)</label>
+                                    <input type="text" id="logoUrl" name="logoUrl" placeholder="https://" />
+                                </div>
+                                <div className={styles.inputGroup}>
+                                    <label htmlFor="videoUrl">Promo Video URL (optional)</label>
+                                    <input type="text" id="videoUrl" name="videoUrl" placeholder="https://" />
                                 </div>
                                 <div className={styles.uploadGroup}>
                                     <label className={styles.uploadLabel}>License Document (Required)</label>
@@ -269,7 +303,7 @@ const Register = () => {
                         <Link href="/">
                             <Image
                                 src="/images/logo.png"
-                                alt="Fen Delala"
+                                alt="Bonsa Delala"
                                 width={120}
                                 height={40}
                                 style={{ filter: 'brightness(0) invert(1)' }} /* White version of logo */

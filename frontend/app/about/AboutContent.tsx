@@ -13,7 +13,7 @@ const AboutContent = () => {
                 <div className={styles.heroContent}>
                     <h1>We're the bridge to your <span className={styles.highlight}>global future</span>.</h1>
                     <p>
-                        Fen Delala is Ethiopia's premier platform for connecting ambitious students and professionals with life-changing opportunities abroad.
+                        Bonsa Delala is Ethiopia's premier platform for connecting ambitious students and professionals with life-changing opportunities abroad.
                     </p>
                 </div>
             </section>
@@ -22,7 +22,7 @@ const AboutContent = () => {
             <section className={styles.missionGrid}>
                 <div className={styles.missionImage}>
                     <Image
-                        src="/images/hero_main.png"
+                        src="/images/hero.png"
                         alt="Global Opportunities"
                         fill
                         style={{ objectFit: 'cover' }}
@@ -42,7 +42,7 @@ const AboutContent = () => {
             {/* 3. Core Values */}
             <section className={styles.valuesWrapper}>
                 <div className={styles.valuesHeader}>
-                    <h2>Why Trust Fen Delala?</h2>
+                    <h2>Why Trust Bonsa Delala?</h2>
                 </div>
                 <div className={styles.valuesGrid}>
                     <div className={styles.valueCard}>

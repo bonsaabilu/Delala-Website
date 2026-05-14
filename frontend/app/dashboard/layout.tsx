@@ -15,27 +15,57 @@ const DashboardLayout = ({ children }: { children: React.ReactNode }) => {
         const token = localStorage.getItem("access_token");
         const role = localStorage.getItem("user_role");
 
+        // No token → go to sign-in
         if (!token) {
+            router.push("/signin");
+            return;
+        }
+
+        // Role missing/null → go to sign-in (prevents the bounce loop)
+        if (!role) {
             router.push("/signin");
             return;
         }
 
         setUserRole(role);
 
-        // Simple sub-route protection
+        // Sub-route role protection (only runs when role is known)
         if (pathname.includes("/user") && role !== "USER") {
             router.push("/dashboard/company");
         } else if (pathname.includes("/company") && role !== "COMPANY") {
             router.push("/dashboard/user");
+        } else if (pathname.includes("/admin") && role !== "ADMIN") {
+            router.push(role === "COMPANY" ? "/dashboard/company" : "/dashboard/user");
         }
-    }, [pathname, router]);
+    }, [pathname]); // router is stable — omit to avoid extra re-runs
 
     const handleLogout = () => {
         localStorage.clear();
         router.push("/signin");
     };
 
-    if (!userRole) return null; // Or a loader
+    // Show a centered spinner while auth check runs — avoids white blink
+    if (!userRole) {
+        return (
+            <div style={{
+                minHeight: '100vh',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                background: '#f8fafc'
+            }}>
+                <div style={{
+                    width: '44px',
+                    height: '44px',
+                    border: '4px solid #e2e8f0',
+                    borderTopColor: '#0d9488',
+                    borderRadius: '50%',
+                    animation: 'spin 0.8s linear infinite'
+                }} />
+                <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>
+            </div>
+        );
+    }
 
     return (
         <div className={styles.dashboardContainer}>

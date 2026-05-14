@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import styles from "../Dashboard.module.css";
+import { apiUrl } from "../../../lib/api";
 
 const PromotionsPage = () => {
     const [promotions, setPromotions] = useState<any[]>([]);
@@ -13,7 +14,7 @@ const PromotionsPage = () => {
     }, []);
 
     const fetchPromotions = async () => {
-        const res = await fetch('http://localhost:5000/companies/my/promotions', {
+        const res = await fetch(apiUrl('/companies/my/promotions'), {
             headers: { 'Authorization': `Bearer ${localStorage.getItem('access_token')}` }
         });
         const data = await res.json();
@@ -22,7 +23,7 @@ const PromotionsPage = () => {
 
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        await fetch('http://localhost:5000/companies/my/promotions', {
+        await fetch(apiUrl('/companies/my/promotions'), {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -35,7 +36,7 @@ const PromotionsPage = () => {
     };
 
     const handleDelete = async (id: string) => {
-        await fetch(`http://localhost:5000/companies/my/promotions/${id}`, {
+        await fetch(apiUrl(`/companies/my/promotions/${id}`), {
             method: 'DELETE',
             headers: { 'Authorization': `Bearer ${localStorage.getItem('access_token')}` }
         });

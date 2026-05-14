@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Fen Delala - International Career & Study",
+  title: "Bonsa Delala - International Career & Study",
   description: "Your gateway to global opportunities and academic excellence.",
 };
 

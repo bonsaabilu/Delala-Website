@@ -1,9 +1,70 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import styles from "../Dashboard.module.css";
+import { apiUrl } from "../../../lib/api";
 
 const UserDashboard = () => {
+    const [applications, setApplications] = useState<any[]>([]);
+    const [selectedAppId, setSelectedAppId] = useState<string | null>(null);
+    const [messages, setMessages] = useState<any[]>([]);
+    const [newMessage, setNewMessage] = useState("");
+
+    const fetchApps = async () => {
+        const token = localStorage.getItem('access_token');
+        try {
+            const res = await fetch(apiUrl('/applications/my'), {
+                headers: { Authorization: `Bearer ${token}` },
+            });
+            if (res.ok) {
+                const text = await res.text();
+                const data = text ? JSON.parse(text) : [];
+                if (Array.isArray(data)) setApplications(data);
+            }
+        } catch (e) { console.error(e); }
+    };
+
+    useEffect(() => { fetchApps(); }, []);
+
+    const fetchMessages = async (applicationId: string) => {
+        const token = localStorage.getItem('access_token');
+        try {
+            const res = await fetch(apiUrl(`/messages/application/${applicationId}`), {
+                headers: token ? { Authorization: `Bearer ${token}` } : {},
+            });
+            if (res.ok) {
+                const text = await res.text();
+                const data = text ? JSON.parse(text) : [];
+                if (Array.isArray(data)) setMessages(data);
+            }
+        } catch (e) { console.error(e); }
+    };
+
+    const handleSelectApplication = (id: string) => {
+        setSelectedAppId(id);
+        fetchMessages(id);
+    };
+
+    const handleSendMessage = async (e: React.FormEvent) => {
+        e.preventDefault();
+        if (!selectedAppId || !newMessage.trim()) return;
+        const token = localStorage.getItem('access_token');
+        try {
+            const res = await fetch(apiUrl('/messages'), {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                    ...(token ? { Authorization: `Bearer ${token}` } : {}),
+                },
+                body: JSON.stringify({ applicationId: selectedAppId, content: newMessage }),
+            });
+            if (res.ok) {
+                setNewMessage("");
+                fetchMessages(selectedAppId);
+            }
+        } catch (e) { console.error(e); }
+    };
+
     return (
         <div className={styles.dashboardContent}>
             {/* Header Section */}
@@ -21,8 +82,7 @@ const UserDashboard = () => {
                         </div>
                         <span className={styles.statTitle}>Active Applications</span>
                     </div>
-                    <div className={styles.statValue}>12</div>
-                    <div className={styles.statTrend}>+2 this week</div>
+                    <div className={styles.statValue}>{applications.length}</div>
                 </div>
                 <div className={styles.statCard}>
                     <div className={styles.statHeader}>
@@ -55,61 +115,95 @@ const UserDashboard = () => {
                         <button className={styles.actionBtnSmall}>View All</button>
                     </div>
                     <div className={styles.timelineList}>
-                        <div className={styles.timelineItem}>
-                            <div className={styles.timelineDot} style={{ background: '#10b981' }}></div>
-                            <div className={styles.itemContent}>
-                                <h4>Visa Documentation Phase</h4>
-                                <p>Germany Student Visa • <span>Assigned by EthioGlobal</span></p>
-                                <div className={styles.progressBar}><div style={{ width: '65%' }}></div></div>
+                        {applications.map((app) => (
+                            <div
+                                key={app.id}
+                                className={styles.timelineItem}
+                                onClick={() => handleSelectApplication(app.id)}
+                                style={{ cursor: 'pointer', background: selectedAppId === app.id ? '#ecfeff' : 'transparent' }}
+                            >
+                                <div className={styles.timelineDot} style={{ background: app.status === 'ACCEPTED' ? '#10b981' : app.status === 'REJECTED' ? '#ef4444' : '#3b82f6' }}></div>
+                                <div className={styles.itemContent}>
+                                    <h4>{app.type === 'STUDY' ? 'Study Application' : 'Work Application'}</h4>
+                                    <p>{app.destination} • <span>{new Date(app.createdAt).toLocaleDateString()}</span></p>
+                                    {app.status === 'PENDING' && <span className={styles.miniTag}>Pending</span>}
+                                    {app.status === 'ACCEPTED' && <span className={styles.miniTag}>Accepted</span>}
+                                    {app.status === 'REJECTED' && <span className={styles.miniTag}>Rejected</span>}
+                                </div>
                             </div>
-                        </div>
-                        <div className={styles.timelineItem}>
-                            <div className={styles.timelineDot} style={{ background: '#3b82f6' }}></div>
-                            <div className={styles.itemContent}>
-                                <h4>University Admission Letter</h4>
-                                <p>Master's Program • <span>Received from TU Berlin</span></p>
-                                <span className={styles.miniTag}>Completed</span>
-                            </div>
-                        </div>
-                        <div className={styles.timelineItem}>
-                            <div className={styles.timelineDot} style={{ background: '#94a3b8' }}></div>
-                            <div className={styles.itemContent}>
-                                <h4>Language Proficiency Test</h4>
-                                <p>IELTS Academic • <span>Needs Result Upload</span></p>
-                                <button className={styles.uploadBtnMini}>Upload Now</button>
-                            </div>
-                        </div>
+                        ))}
+                        {applications.length === 0 && <p style={{ padding: '2rem', textAlign: 'center' }}>No applications found.</p>}
                     </div>
                 </div>
 
-                {/* Passport & Documents Side Panel */}
+                {/* Messaging Panel */}
                 <div className={styles.panel}>
                     <div className={styles.panelHeader}>
-                        <h2>Documents Vault</h2>
+                        <h2>Conversation with Agency</h2>
                     </div>
-                    <div className={styles.docStatusBox}>
-                        <div className={styles.docItem}>
-                            <div className={styles.docIcon}>📄</div>
-                            <div className={styles.docInfo}>
-                                <span>Passport Copy</span>
-                                <small style={{ color: '#10b981' }}>Verified</small>
+                    {selectedAppId ? (
+                        <div style={{ display: 'flex', flexDirection: 'column', height: '100%' }}>
+                            <div style={{ flex: 1, overflowY: 'auto', paddingRight: '0.5rem', marginBottom: '1rem' }}>
+                                {messages.length === 0 && (
+                                    <p style={{ padding: '1rem', fontSize: '0.9rem', color: '#64748b' }}>
+                                        No messages yet. Start the conversation with your agency.
+                                    </p>
+                                )}
+                                {messages.map((m) => (
+                                    <div
+                                        key={m.id}
+                                        style={{
+                                            marginBottom: '0.75rem',
+                                            display: 'flex',
+                                            justifyContent: m.senderRole === 'USER' ? 'flex-end' : 'flex-start',
+                                        }}
+                                    >
+                                        <div
+                                            style={{
+                                                maxWidth: '70%',
+                                                padding: '0.6rem 0.9rem',
+                                                borderRadius: '16px',
+                                                background: m.senderRole === 'USER' ? '#0d9488' : '#e2e8f0',
+                                                color: m.senderRole === 'USER' ? 'white' : '#0f172a',
+                                                fontSize: '0.85rem',
+                                            }}
+                                        >
+                                            <p style={{ margin: 0 }}>{m.content}</p>
+                                            <small style={{ display: 'block', marginTop: '0.25rem', opacity: 0.7 }}>
+                                                {new Date(m.createdAt).toLocaleString()}
+                                            </small>
+                                        </div>
+                                    </div>
+                                ))}
                             </div>
+                            <form onSubmit={handleSendMessage} style={{ display: 'flex', gap: '0.5rem' }}>
+                                <input
+                                    type="text"
+                                    placeholder="Write a message to your agency..."
+                                    value={newMessage}
+                                    onChange={(e) => setNewMessage(e.target.value)}
+                                    style={{
+                                        flex: 1,
+                                        borderRadius: '999px',
+                                        border: '1px solid #e2e8f0',
+                                        padding: '0.6rem 1rem',
+                                        fontSize: '0.9rem',
+                                    }}
+                                />
+                                <button
+                                    type="submit"
+                                    className={styles.primaryActionBtn}
+                                    style={{ borderRadius: '999px' }}
+                                >
+                                    Send
+                                </button>
+                            </form>
                         </div>
-                        <div className={styles.docItem}>
-                            <div className={styles.docIcon}>📄</div>
-                            <div className={styles.docInfo}>
-                                <span>Academic Transcript</span>
-                                <small style={{ color: '#f59e0b' }}>Pending Review</small>
-                            </div>
-                        </div>
-                        <div className={styles.docItem}>
-                            <div className={styles.docIcon} style={{ background: '#fef2f2' }}>➕</div>
-                            <div className={styles.docInfo}>
-                                <span>Add New Document</span>
-                                <small>Work Certs, Resume...</small>
-                            </div>
-                        </div>
-                    </div>
+                    ) : (
+                        <p style={{ padding: '1.5rem', fontSize: '0.9rem', color: '#64748b' }}>
+                            Select an application from the left to view and send messages.
+                        </p>
+                    )}
                 </div>
             </div>
         </div>
