@@ -38,4 +38,14 @@ cd ../frontend && npm install
 
 2. Configure environment variables (see `backend/.env.example` and `frontend/.env.example` if present).
 
+## Backend details
+- The backend lives in `backend/` and uses NestJS with Prisma for DB access.
+- Database schema is in `backend/prisma/schema.prisma` and migrations are in `backend/prisma/migrations/`.
+- To run the backend locally:
+
+```bash
+cd backend
+npm run start:dev
+```
+
 
