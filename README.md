@@ -1,5 +1,8 @@
 # Delala Website
 
+![CI](https://github.com/bonsaabilu/Delala-Website/actions/workflows/frontend-ci.yml/badge.svg)
+# Delala Website
+
 Delala Website is a platform connecting job seekers and companies for international work and study opportunities. This repository contains the frontend (Next.js) and backend (NestJS + Prisma) for the project.
 
 ## Quick Links
