@@ -57,4 +57,14 @@ cd frontend
 npm run dev
 ```
 
+## Database & Seeding
+- Uses Prisma with a PostgreSQL database. Update `DATABASE_URL` in `backend/.env` before running migrations.
+- Run Prisma migrations:
+
+```bash
+cd backend
+npx prisma migrate deploy
+npx prisma db seed --preview-feature || node prisma/seed-admin.ts
+```
+
 
